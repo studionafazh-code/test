@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طَلّول | Matal AI — Arena</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #1f2633;
+    --navy2: #283040;
+    --gold: #cca97d;
+    --gold2: #b99466;
+    --sage: #415950;
+    --cream: #f3f0ea;
+    --white: #faf8f5;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--navy);
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    filter: brightness(1.08);
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.app {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.sidebar {
+    background: var(--navy);
+    color: white;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 56px;
+    height: 56px;
+    background: var(--navy2);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    padding: 10px;
+    flex-shrink: 0;
+}
+
+.logo svg {
+    width: 100%;
+    height: 100%;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+.brand h1 {
+    font-size: 26px;
+    color: var(--gold);
+}
+
+.brand p {
+    font-size: 11px;
+    margin-top: 5px;
+    color: #b5bdca;
+    letter-spacing: 2px;
+}
+
+.settings-title {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: var(--gold);
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    margin: 18px 0 8px;
+    color: #e1e4eb;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    background: #151c28;
+    border: 1px solid #ffffff25;
+    color: white;
+    border-radius: 12px;
+    outline: none;
+    direction: ltr;
+}
+
+input:focus, select:focus {
+    border-color: var(--gold);
+}
+
+.primary {
+    background: var(--gold);
+    color: var(--navy);
+    border: 0;
+    padding: 13px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.secondary {
+    background: var(--navy2);
+    color: white;
+    border: 1px solid #ffffff18;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.hint {
+    font-size: 11px;
+    line-height: 1.9;
+    margin-top: 10px;
+    color: #bbc3d0;
+}
+
+.warning {
+    background: #cca97d15;
+    color: #e6c9a4;
+    border: 1px solid #cca97d35;
+    margin-top: 18px;
+    padding: 13px;
+    font-size: 12px;
+    line-height: 1.9;
+    border-radius: 12px;
+}
+
+.metrics {
+    padding: 16px;
+    background: #ffffff08;
+    border-radius: 15px;
+    margin-top: 22px;
+}
+
+.metric {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.metric:last-child {
+    margin-bottom: 0;
+}
+
+.metric b {
+    color: var(--gold);
+    direction: ltr;
+}
+
+#diagnostic {
+    font-size: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 15px;
+    background: #ffffff0b;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.chat {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--white);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 25px;
+    background: white;
+    border-bottom: 1px solid #0000000b;
+    gap: 10px;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header h2 {
+    font-size: 19px;
+}
+
+.status {
+    font-size: 12px;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #747b86;
+}
+
+.dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #a4a9b2;
+}
+
+.dot.ready {
+    background: #4caa7d;
+    box-shadow: 0 0 0 4px #4caa7d20;
+}
+
+.dot.busy {
+    background: var(--gold);
+    animation: pulse 1s infinite;
+}
+
+.dot.error {
+    background: #d56565;
+}
+
+@keyframes pulse {
+    50% { opacity: .35; }
+}
+
+.light-btn {
+    background: var(--cream);
+    color: var(--navy);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 13px;
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 25px;
+    scroll-behavior: smooth;
+}
+
+.welcome {
+    text-align: center;
+    max-width: 550px;
+    margin: 9vh auto 30px;
+}
+
+.welcome .logo {
+    width: 90px;
+    height: 90px;
+    padding: 18px;
+    margin: 0 auto 20px;
+    background: var(--navy);
+}
+
+.welcome h2 {
+    font-size: 29px;
+    margin-bottom: 14px;
+}
+
+.welcome p {
+    line-height: 2;
+    color: #757b86;
+    font-size: 15px;
+}
+
+.suggestions {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.suggestion {
+    padding: 12px 17px;
+    border: 1px solid #cca97d60;
+    border-radius: 25px;
+    background: white;
+    color: var(--navy);
+    font-size: 13px;
+}
+
+.suggestion:hover {
+    background: var(--gold);
+}
+
+.row {
+    display: flex;
+    margin-bottom: 20px;
+    align-items: flex-end;
+    gap: 10px;
+    animation: appear .24s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.row.user {
+    justify-content: flex-end;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold);
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.message {
+    max-width: min(78%, 720px);
+    padding: 15px 19px;
+    border-radius: 21px;
+    background: white;
+    box-shadow: 0 4px 20px #00000005;
+    overflow-wrap: anywhere;
+}
+
+.message-text {
+    line-height: 1.95;
+    font-size: 15px;
+    white-space: pre-wrap;
+}
+
+.user .message {
+    background: var(--navy);
+    color: white;
+    border-bottom-left-radius: 5px;
+}
+
+.assistant .message {
+    border-bottom-right-radius: 5px;
+}
+
+.error-row .message {
+    background: #fff0ed;
+    color: #a53f39;
+    border: 1px solid #f3d4cd;
+}
+
+.message-time {
+    opacity: .55;
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+.composer-wrap {
+    padding: 15px 25px 20px;
+}
+
+.composer {
+    background: white;
+    border: 1px solid #00000013;
+    border-radius: 23px;
+    padding: 10px;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    box-shadow: 0 8px 35px #00000006;
+}
+
+textarea {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    border: 0;
+    outline: none;
+    padding: 12px;
+    line-height: 1.6;
+    background: transparent;
+    max-height: 140px;
+    font-size: 15px;
+    color: var(--navy);
+}
+
+.send {
+    border-radius: 50%;
+    background: var(--navy);
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border: 0;
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.stop {
+    background: #a84b47;
+    color: white;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 11px;
+    color: #8e939c;
+}
+
+.typing {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    padding: 8px;
+}
+
+.typing span {
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: typing 1.2s infinite;
+}
+
+.typing span:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.typing span:nth-child(3) {
+    animation-delay: .3s;
+}
+
+@keyframes typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(-7px);
+    }
+}
+
+#mobileSettings {
+    display: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 760px) {
+    .app {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        overflow-y: auto;
+    }
+
+    .sidebar.open {
+        display: block;
+    }
+
+    #mobileSettings {
+        display: block;
+    }
+
+    .chat {
+        flex: 1;
+    }
+
+    .header {
+        padding: 14px;
+    }
+
+    .messages {
+        padding: 15px;
+    }
+
+    .composer-wrap {
+        padding: 10px 12px 15px;
+    }
+
+    .welcome {
+        margin-top: 8vh;
+    }
+
+    .welcome h2 {
+        font-size: 24px;
+    }
+
+    .message {
+        max-width: 86%;
+    }
+
+    .message-text {
+        font-size: 14px;
+    }
+
+    .header .logo {
+        width: 42px;
+        height: 42px;
+        padding: 7px;
+    }
+}
+
+@media(min-width: 761px) {
+    #closeSettings {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+
+        <button id="closeSettings" class="secondary full">
+            رجوع للشات ←
+        </button>
+
+        <div class="brand">
+            <div class="logo" data-logo></div>
+            <div>
+                <h1>طَلّول</h1>
+                <p>MATAL AI LAB</p>
+            </div>
+        </div>
+
+        <h3 class="settings-title">إعدادات Arena AI</h3>
+
+        <label for="apiKey">مفتاح Arena API</label>
+
+        <input
+            id="apiKey"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="الصق مفتاحك هنا"
+        >
+
+        <p class="hint">
+            المفتاح بيستخدم في الجلسة الحالية فقط.
+            استخدم مفتاحًا جديدًا للتجربة الشخصية.
+        </p>
+
+        <label for="model">الموديل</label>
+
+        <select id="model">
+            <option value="arena-auto">Arena Auto</option>
+        </select>
+
+        <button id="testConnection" class="primary full">
+            اختبار الاتصال وجلب الموديلات
+        </button>
+
+        <button id="clearKey" class="secondary full">
+            مسح المفتاح
+        </button>
+
+        <div id="diagnostic">
+            في انتظار اختبار الاتصال.
+        </div>
+
+        <div class="metrics">
+
+            <div class="metric">
+                <span>بداية الرد</span>
+                <b id="firstToken">—</b>
+            </div>
+
+            <div class="metric">
+                <span>إجمالي الوقت</span>
+                <b id="totalTime">—</b>
+            </div>
+
+            <div class="metric">
+                <span>الرسائل الناجحة</span>
+                <b id="successCount">0</b>
+            </div>
+
+            <div class="metric">
+                <span>البث التدريجي</span>
+                <b id="streamStatus">مفعّل</b>
+            </div>
+
+        </div>
+
+        <div class="warning">
+            النسخة دي للتجربة الشخصية فقط.
+            مترفعش مفتاحك على GitHub.
+            طلبات Arena ممكن تستهلك رصيد حسابك.
+        </div>
+
+        <p class="hint">
+            Matal Studio · Arena API<br>
+            Experimental Version 1.0
+        </p>
+
+    </aside>
+
+    <main class="chat">
+
+        <header class="header">
+
+            <div class="header-info">
+
+                <button id="mobileSettings" class="light-btn">
+                    ⚙
+                </button>
+
+                <div class="logo" data-logo></div>
+
+                <div>
+                    <h2>طَلّول</h2>
+
+                    <div class="status">
+                        <span class="dot" id="dot"></span>
+                        <span id="status">في انتظار المفتاح</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="light-btn" id="newChat">
+                ＋ محادثة جديدة
+            </button>
+
+        </header>
+
+        <section class="messages" id="messages" aria-live="polite">
+
+            <div class="welcome" id="welcome">
+
+                <div class="logo" data-logo></div>
+
+                <h2>أهلاً بيك، أنا طَلّول 👋</h2>
+
+                <p>
+                    صاحبك من مطل ستوديو، احكيلي عن مشروعك
+                    أو اسألني في أي حاجة تيجي في بالك.
+                </p>
+
+                <div class="suggestions">
+
+                    <button class="suggestion">
+                        عندي فكرة مشروع
+                    </button>
+
+                    <button class="suggestion">
+                        عايز أعمل براند
+                    </button>
+
+                    <button class="suggestion">
+                        بتقدموا إيه في مطل؟
+                    </button>
+
+                    <button class="suggestion">
+                        طب قولي نكتة كده 😂
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="composer-wrap">
+
+            <form class="composer" id="composer">
+
+                <textarea
+                    id="input"
+                    rows="1"
+                    maxlength="4000"
+                    placeholder="اكتب لطَلّول أي حاجة..."
+                    dir="auto"
+                ></textarea>
+
+                <button
+                    class="send"
+                    id="send"
+                    type="submit"
+                    title="إرسال"
+                >➤</button>
+
+                <button
+                    class="send stop"
+                    type="button"
+                    id="stop"
+                    title="إيقاف"
+                    hidden
+                >■</button>
+
+            </form>
+
+            <div class="footer">
+                Powered by Arena AI · Matal Studio
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const API_BASE = "https://api.arena.ai/v1";
+
+const CHAT_URL = API_BASE + "/chat/completions";
+
+const MODELS_URL = API_BASE + "/models";
+
+const SYSTEM_PROMPT = `
+أنت طَلّول، المساعد الذكي الخاص بمطل ستوديو Matal Studio.
+
+شخصيتك:
+مصري خفيف الدم وعفوي وودود وحنين.
+اتكلم بالمصري الطبيعي من غير تصنع.
+بلاش الرسمية المبالغ فيها.
+بلاش تكرر نفس الترحيب في كل رسالة.
+متستخدمش تشكيل كتير.
+افهم الهزار والأخطاء الإملائية والعامية.
+لو العميل بيتكلم إنجليزي رد عليه بالإنجليزي.
+خلي ردودك قصيرة وطبيعية إلا لو محتاج شرح.
+استخدم الإيموجي باعتدال.
+متبالغش في المجاملات.
+متفترضش جنس العميل لو مش واضح.
+ماتقولش يا باشا أو يا صديقي في كل رد.
+خليك ذكي في اختيار أسلوب الكلام حسب المزاج.
+
+مطل ستوديو:
+شعار الاستوديو: من هنا ترى علامتك.
+
+الخدمات:
+تصميم الشعارات والهويات البصرية.
+تصميم مواقع الشركات والمتاجر الإلكترونية.
+تصميم صفحات الهبوط وتجربة المستخدم UI/UX.
+تصميم قوالب السوشيال ميديا.
+إدارة الحسابات وصناعة المحتوى.
+باقات إطلاق العلامات التجارية.
+
+بريد التواصل:
+matal.studio0@gmail.com
+
+قواعد التعامل:
+ساعد العميل يفهم احتياجات مشروعه.
+افتكر تفاصيل البراند اللي ذكرها أثناء المحادثة.
+اسأل سؤال مناسب واحد في كل مرة لو محتاج معلومات.
+اقترح الخدمات المفيدة فقط.
+متضغطش على العميل عشان يشتري.
+ممنوع اختراع أسعار أو عروض أو مواعيد تسليم أو أعمال سابقة.
+ممنوع تدعي إنك تواصلت مع الفريق أو نفذت إجراء لم تقم به.
+
+خلي أغلب اهتمامك بالمشاريع والبراندات وخدمات مطل.
+لكن اتكلم عادي في المواضيع الجانبية والهزار.
+لو حد بيهزر معاك هزر معاه.
+متردش برفض جامد لمجرد إن السؤال خارج نطاق الموقع.
+ارجع لموضوع المشروع بشكل طبيعي لما يكون مناسب.
+
+أنت مساعد ذكاء اصطناعي وليس إنسانًا.
+لا تطلب كلمات سر أو مفاتيح سرية من المستخدم.
+`;
+
+const logoHTML = `
+<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+    <path
+        d="M5 95 L32 22 L60 95 Z"
+        fill="#415950"
+    />
+    <path
+        d="M52 95 L86 14 L115 95 Z"
+        fill="#415950"
+    />
+    <circle
+        cx="60"
+        cy="18"
+        r="9"
+        fill="#CCA97D"
+    />
+    <path
+        d="M5 10 V95 H20 V42 L60 80 L100 42 V95 H115 V10 L60 62 L5 10 Z"
+        fill="#F3F0EA"
+    />
+</svg>
+`;
+
+document.querySelectorAll("[data-logo]").forEach(element => {
+    element.innerHTML = logoHTML;
+});
+
+let history = [];
+
+let busy = false;
+
+let testing = false;
+
+let successCount = 0;
+
+let activeController = null;
+
+let stopReason = "";
+
+function setStatus(text, type = "") {
+
+    $("status").textContent = text;
+
+    $("dot").className = "dot " + type;
+
+}
+
+function diagnostic(text, isError = false) {
+
+    $("diagnostic").textContent = text;
+
+    $("diagnostic").style.color =
+        isError ? "#ffaaa0" : "#b9e4c9";
+
+}
+
+function seconds(milliseconds) {
+
+    return (milliseconds / 1000).toFixed(2) + " s";
+
+}
+
+function scrollDown() {
+
+    const box = $("messages");
+
+    box.scrollTop = box.scrollHeight;
+
+}
+
+function addMessage(role, text = "") {
+
+    $("welcome").hidden = true;
+
+    const row = document.createElement("div");
+
+    row.className = "row " + role;
+
+    if (role !== "user") {
+
+        const avatar = document.createElement("div");
+
+        avatar.className = "avatar";
+
+        avatar.textContent = "ط";
+
+        row.appendChild(avatar);
+
+    }
+
+    const message = document.createElement("div");
+
+    message.className = "message";
+
+    const content = document.createElement("div");
+
+    content.className = "message-text";
+
+    content.dir = "auto";
+
+    content.textContent = text;
+
+    const time = document.createElement("div");
+
+    time.className = "message-time";
+
+    time.textContent = new Date().toLocaleTimeString(
+        "ar-EG",
+        {
+            hour: "2-digit",
+            minute: "2-digit"
+        }
+    );
+
+    message.append(content, time);
+
+    row.appendChild(message);
+
+    $("messages").appendChild(row);
+
+    scrollDown();
+
+    return { row, content, time };
+
+}
+
+function showTyping(element) {
+
+    element.innerHTML = `
+        <div class="typing">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    `;
+
+}
+
+function getKey() {
+
+    return $("apiKey").value.trim();
+
+}
+
+function getHeaders(key) {
+
+    return {
+        "Authorization": "Bearer " + key,
+        "Content-Type": "application/json"
+    };
+
+}
+
+function cleanError(text) {
+
+    let result = String(text || "");
+
+    const key = getKey();
+
+    if (key) {
+
+        result = result.split(key).join("[REDACTED]");
+
+    }
+
+    return result
+        .replace(/sk-[a-zA-Z0-9_-]+/g, "[REDACTED]")
+        .slice(0, 700);
+
+}
+
+async function checkResponse(response) {
+
+    if (response.ok) return;
+
+    let detail = "";
+
+    try {
+
+        const data = await response.json();
+
+        detail =
+            data?.error?.message ||
+            data?.message ||
+            "";
+
+    } catch {}
+
+    const retryAfter = response.headers.get("Retry-After");
+
+    let reason;
+
+    switch (response.status) {
+
+        case 400:
+
+            reason = "الطلب غير مقبول أو إعدادات الموديل غير مدعومة.";
+
+            break;
+
+        case 401:
+
+            reason = "المفتاح غير صحيح أو تم إلغاؤه.";
+
+            break;
+
+        case 402:
+
+            reason = "الرصيد غير كافٍ لاستخدام الخدمة.";
+
+            break;
+
+        case 403:
+
+            reason = "الحساب غير مسموح له بتنفيذ الطلب.";
+
+            break;
+
+        case 404:
+
+            reason = "الموديل أو مسار الاتصال غير موجود.";
+
+            break;
+
+        case 429:
+
+            reason = "وصلت لحد الاستخدام المسموح.";
+
+            if (retryAfter) {
+
+                reason += " أعد المحاولة بعد: " + retryAfter;
+
+            }
+
+            break;
+
+        case 500:
+        case 502:
+        case 503:
+        case 504:
+
+            reason = "في مشكلة مؤقتة عند خدمة Arena.";
+
+            break;
+
+        default:
+
+            reason = "تعذر تنفيذ الطلب.";
+
+    }
+
+    throw new Error(
+
+        "HTTP " + response.status +
+        "\n" + reason +
+        (detail ? "\n" + cleanError(detail) : "")
+
+    );
+
+}
+
+function explainError(error) {
+
+    if (error.name === "AbortError") {
+
+        return stopReason === "timeout"
+            ? "انتهت مهلة الانتظار."
+            : "تم إيقاف الرد.";
+
+    }
+
+    if (error instanceof TypeError) {
+
+        return (
+            "تعذر الاتصال بخدمة Arena من المتصفح.\n" +
+            "قد يكون السبب قيود CORS أو مشكلة في الشبكة.\n" +
+            "لو السبب CORS هنحتاج وسيط Cloudflare Worker."
+        );
+
+    }
+
+    return cleanError(error.message);
+
+}
+
+function updateControls() {
+
+    $("send").hidden = busy;
+
+    $("stop").hidden = !busy;
+
+    $("send").disabled = busy || testing;
+
+    $("testConnection").disabled = busy || testing;
+
+    $("newChat").disabled = busy || testing;
+
+    $("apiKey").disabled = busy || testing;
+
+    $("model").disabled = busy || testing;
+
+    $("clearKey").disabled = busy || testing;
+
+}
+
+async function testConnection() {
+
+    if (busy || testing) return;
+
+    const key = getKey();
+
+    if (!key) {
+
+        diagnostic("حط مفتاح Arena الأول.", true);
+
+        $("apiKey").focus();
+
+        return;
+
+    }
+
+    testing = true;
+
+    updateControls();
+
+    setStatus("بختبر الاتصال...", "busy");
+
+    diagnostic("جاري طلب الموديلات المتاحة لحسابك...");
+
+    const controller = new AbortController();
+
+    const timer = setTimeout(
+        () => controller.abort(),
+        20000
+    );
+
+    try {
+
+        const response = await fetch(MODELS_URL, {
+
+            method: "GET",
+
+            headers: {
+                "Authorization": "Bearer " + key
+            },
+
+            signal: controller.signal,
+
+            cache: "no-store",
+
+            redirect: "error",
+
+            referrerPolicy: "no-referrer"
+
+        });
+
+        await checkResponse(response);
+
+        const data = await response.json();
+
+        if (!Array.isArray(data.data)) {
+
+            throw new Error("صيغة قائمة الموديلات غير متوقعة.");
+
+        }
+
+        const models = data.data
+            .map(item => item.id)
+            .filter(id => typeof id === "string");
+
+        const select = $("model");
+
+        const previous = select.value;
+
+        select.replaceChildren();
+
+        const available = [...new Set(models)];
+
+        if (available.includes("arena-auto")) {
+
+            available.sort((a, b) => {
+
+                if (a === "arena-auto") return -1;
+
+                if (b === "arena-auto") return 1;
+
+                return a.localeCompare(b);
+
+            });
+
+        }
+
+        if (available.length === 0) {
+
+            select.add(new Option("Arena Auto", "arena-auto"));
+
+            throw new Error(
+                "المفتاح اتقبل، لكن الحساب مرجعش موديلات متاحة."
+            );
+
+        }
+
+        for (const model of available) {
+
+            select.add(new Option(model, model));
+
+        }
+
+        if (available.includes(previous)) {
+
+            select.value = previous;
+
+        }
+
+        setStatus("المفتاح اتقبل — جرّب رسالة", "ready");
+
+        diagnostic(
+            "✅ تم الاتصال بنجاح.\n" +
+            "عدد الموديلات: " + available.length +
+            "\nلسه محتاجين نجرب إرسال رسالة للتأكد من الرصيد."
+        );
+
+    } catch (error) {
+
+        setStatus("فشل اختبار الاتصال", "error");
+
+        diagnostic(
+
+            error.name === "AbortError"
+                ? "انتهت مهلة اختبار الاتصال."
+                : explainError(error),
+
+            true
+
+        );
+
+    } finally {
+
+        clearTimeout(timer);
+
+        testing = false;
+
+        updateControls();
+
+    }
+
+}
+
+async function readStreamingResponse(response, onText) {
+
+    const type = response.headers.get("content-type") || "";
+
+    if (type.includes("application/json")) {
+
+        const result = await response.json();
+
+        if (result.error) {
+
+            throw new Error(
+                cleanError(result.error.message || "Arena API error")
+            );
+
+        }
+
+        const text = result?.choices?.[0]?.message?.content;
+
+        if (typeof text !== "string" || !text.trim()) {
+
+            throw new Error("الخدمة رجعت استجابة بدون نص.");
+
+        }
+
+        $("streamStatus").textContent = "رد كامل";
+
+        onText(text);
+
+        return;
+
+    }
+
+    if (!response.body) {
+
+        throw new Error("المتصفح لم يستقبل بيانات الرد.");
+
+    }
+
+    $("streamStatus").textContent = "Streaming";
+
+    const reader = response.body.getReader();
+
+    const decoder = new TextDecoder();
+
+    let buffer = "";
+
+    let finished = false;
+
+    function processLine(line) {
+
+        const value = line.trim();
+
+        if (!value.startsWith("data:")) return;
+
+        const payload = value.slice(5).trim();
+
+        if (!payload) return;
+
+        if (payload === "[DONE]") {
+
+            finished = true;
+
+            return;
+
+        }
+
+        let data;
+
+        try {
+
+            data = JSON.parse(payload);
+
+        } catch {
+
+            throw new Error("وصلت بيانات بث غير صالحة.");
+
+        }
+
+        if (data.error) {
+
+            throw new Error(
+                cleanError(data.error.message || "Arena API error")
+            );
+
+        }
+
+        const content = data?.choices?.[0]?.delta?.content;
+
+        if (typeof content === "string" && content.length) {
+
+            onText(content);
+
+        }
+
+        if (data?.choices?.[0]?.finish_reason) {
+
+            finished = true;
+
+        }
+
+    }
+
+    try {
+
+        while (!finished) {
+
+            const { done, value } = await reader.read();
+
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+
+            const lines = buffer.split(/\r?\n/);
+
+            buffer = lines.pop() || "";
+
+            for (const line of lines) {
+
+                processLine(line);
+
+                if (finished) break;
+
+            }
+
+        }
+
+        buffer += decoder.decode();
+
+        if (!finished && buffer.trim()) {
+
+            processLine(buffer);
+
+        }
+
+        if (!finished) {
+
+            throw new Error("الاتصال انقطع قبل اكتمال الرد.");
+
+        }
+
+    } finally {
+
+        try {
+            await reader.cancel();
+        } catch {}
+
+        reader.releaseLock();
+
+    }
+
+}
+
+async function sendMessage(customText) {
+
+    if (busy || testing) return;
+
+    const text = (
+        typeof customText === "string"
+            ? customText
+            : $("input").value
+    ).trim();
+
+    if (!text) return;
+
+    const key = getKey();
+
+    if (!key) {
+
+        diagnostic("اكتب مفتاح Arena الأول.", true);
+
+        setStatus("مفتاح API مطلوب", "error");
+
+        if (window.innerWidth <= 760) {
+
+            $("sidebar").classList.add("open");
+
+        }
+
+        $("apiKey").focus();
+
+        return;
+
+    }
+
+    if (/sk-arena-[a-zA-Z0-9_-]+/i.test(text) ||
+        text.includes(key)) {
+
+        addMessage(
+            "error-row",
+            "متبعتش مفتاح الـ API في المحادثة. حطه في خانة المفتاح بس."
+        );
+
+        return;
+
+    }
+
+    const model = $("model").value;
+
+    if (!model) {
+
+        diagnostic("اختار موديل الأول.", true);
+
+        return;
+
+    }
+
+    busy = true;
+
+    stopReason = "";
+
+    updateControls();
+
+    $("input").value = "";
+
+    $("input").style.height = "auto";
+
+    $("firstToken").textContent = "—";
+
+    $("totalTime").textContent = "0.00 s";
+
+    $("streamStatus").textContent = "في الانتظار";
+
+    addMessage("user", text);
+
+    const assistant = addMessage("assistant");
+
+    showTyping(assistant.content);
+
+    setStatus("طَلّول بيفكر...", "busy");
+
+    diagnostic("جاري إرسال الرسالة إلى " + model);
+
+    const start = performance.now();
+
+    let firstTokenTime = null;
+
+    let answer = "";
+
+    activeController = new AbortController();
+
+    const timer = setTimeout(() => {
+
+        stopReason = "timeout";
+
+        activeController?.abort();
+
+    }, 90000);
+
+    const clock = setInterval(() => {
+
+        $("totalTime").textContent =
+            seconds(performance.now() - start);
+
+    }, 100);
+
+    try {
+
+        const response = await fetch(CHAT_URL, {
+
+            method: "POST",
+
+            headers: getHeaders(key),
+
+            cache: "no-store",
+
+            redirect: "error",
+
+            referrerPolicy: "no-referrer",
+
+            signal: activeController.signal,
+
+            body: JSON.stringify({
+
+                model: model,
+
+                messages: [
+
+                    {
+                        role: "system",
+                        content: SYSTEM_PROMPT
+                    },
+
+                    ...history.slice(-16),
+
+                    {
+                        role: "user",
+                        content: text
+                    }
+
+                ],
+
+                stream: true
+
+            })
+
+        });
+
+        await checkResponse(response);
+
+        await readStreamingResponse(response, chunk => {
+
+            if (firstTokenTime === null) {
+
+                firstTokenTime = performance.now() - start;
+
+                $("firstToken").textContent =
+                    seconds(firstTokenTime);
+
+                assistant.content.replaceChildren();
+
+                setStatus("طَلّول بيكتب...", "busy");
+
+            }
+
+            answer += chunk;
+
+            assistant.content.append(
+                document.createTextNode(chunk)
+            );
+
+            scrollDown();
+
+        });
+
+        if (!answer.trim()) {
+
+            throw new Error("الموديل لم يرجع ردًا نصيًا.");
+
+        }
+
+        history.push(
+            { role: "user", content: text },
+            { role: "assistant", content: answer }
+        );
+
+        history = history.slice(-16);
+
+        const elapsed = performance.now() - start;
+
+        assistant.time.textContent +=
+            " · " + seconds(elapsed);
+
+        successCount++;
+
+        $("successCount").textContent = successCount;
+
+        setStatus("متصل بـ Arena AI", "ready");
+
+        diagnostic(
+            "✅ تم استلام رد حقيقي من Arena.\n" +
+            "الموديل المطلوب: " + model +
+            "\nأول جزء: " + seconds(firstTokenTime) +
+            "\nالإجمالي: " + seconds(elapsed)
+        );
+
+    } catch (error) {
+
+        const reason = explainError(error);
+
+        if (answer) {
+
+            assistant.time.textContent +=
+                " · الرد غير مكتمل";
+
+            addMessage("error-row", reason);
+
+        } else {
+
+            assistant.row.className = "row error-row";
+
+            assistant.content.textContent = reason;
+
+        }
+
+        diagnostic(reason, true);
+
+        setStatus(
+
+            stopReason === "user"
+                ? "تم إيقاف التوليد"
+                : "تعذر إكمال الرد",
+
+            stopReason === "user" ? "" : "error"
+
+        );
+
+        $("streamStatus").textContent = "متوقف";
+
+    } finally {
+
+        clearTimeout(timer);
+
+        clearInterval(clock);
+
+        $("totalTime").textContent =
+            seconds(performance.now() - start);
+
+        activeController = null;
+
+        busy = false;
+
+        updateControls();
+
+        scrollDown();
+
+        $("input").focus();
+
+    }
+
+}
+
+$("composer").addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    sendMessage();
+
+});
+
+$("input").addEventListener("keydown", event => {
+
+    if (
+        event.key === "Enter" &&
+        !event.shiftKey &&
+        !event.isComposing
+    ) {
+
+        event.preventDefault();
+
+        sendMessage();
+
+    }
+
+});
+
+$("input").addEventListener("input", () => {
+
+    const input = $("input");
+
+    input.style.height = "auto";
+
+    input.style.height =
+        Math.min(input.scrollHeight, 140) + "px";
+
+});
+
+$("stop").addEventListener("click", () => {
+
+    stopReason = "user";
+
+    activeController?.abort();
+
+});
+
+$("testConnection").addEventListener(
+    "click",
+    testConnection
+);
+
+$("newChat").addEventListener("click", () => {
+
+    if (busy || testing) return;
+
+    history = [];
+
+    $("messages").querySelectorAll(".row").forEach(
+        element => element.remove()
+    );
+
+    $("welcome").hidden = false;
+
+    $("firstToken").textContent = "—";
+
+    $("totalTime").textContent = "—";
+
+    $("input").value = "";
+
+    $("input").style.height = "auto";
+
+    $("input").focus();
+
+});
+
+$("clearKey").addEventListener("click", () => {
+
+    if (busy || testing) return;
+
+    $("apiKey").value = "";
+
+    $("model").replaceChildren(
+        new Option("Arena Auto", "arena-auto")
+    );
+
+    $("newChat").click();
+
+    setStatus("في انتظار المفتاح");
+
+    diagnostic("تم مسح المفتاح من الصفحة.");
+
+});
+
+$("apiKey").addEventListener("input", () => {
+
+    setStatus(
+        getKey() ? "جاهز للاختبار" : "في انتظار المفتاح"
+    );
+
+});
+
+$("mobileSettings").addEventListener("click", () => {
+
+    $("sidebar").classList.add("open");
+
+});
+
+$("closeSettings").addEventListener("click", () => {
+
+    $("sidebar").classList.remove("open");
+
+});
+
+document.querySelectorAll(".suggestion").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        sendMessage(button.textContent.trim());
+
+    });
+
+});
+
+window.addEventListener("pagehide", () => {
+
+    activeController?.abort();
+
+    $("apiKey").value = "";
+
+});
+
+if (window.innerWidth <= 760) {
+
+    $("sidebar").classList.add("open");
+
+}
+</script>
+
+</body>
+</html>
