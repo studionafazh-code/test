@@ -1,697 +1,811 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>طَلّول | Matal AI — Arena</title>
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<meta name="theme-color" content="#1F2633">
+
+<title>طَلّول | Matal AI</title>
+
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.google.com">
+<link rel="preconnect" href="https://firebasevertexai.googleapis.com">
+<link rel="preconnect" href="https://firebaseappcheck.googleapis.com">
 
 <style>
-* {
-    box-sizing: border-box;
+
+*{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
 }
 
-:root {
-    --navy: #1f2633;
-    --navy2: #283040;
-    --gold: #cca97d;
-    --gold2: #b99466;
-    --sage: #415950;
-    --cream: #f3f0ea;
-    --white: #faf8f5;
+:root{
+    --navy:#1F2633;
+    --navy2:#283040;
+    --gold:#CCA97D;
+    --gold2:#B99466;
+    --sage:#415950;
+    --cream:#F3F0EA;
+    --paper:#FAF8F5;
+    --muted:#818795;
 }
 
-body {
-    margin: 0;
-    background: var(--cream);
-    color: var(--navy);
-    font-family: Tahoma, Arial, sans-serif;
+html,body{
+    margin:0;
+    height:100%;
+    overflow:hidden;
 }
 
-button, input, select, textarea {
-    font: inherit;
+body{
+    background:var(--cream);
+    color:var(--navy);
+    font-family:Tahoma,Arial,sans-serif;
 }
 
-button {
-    cursor: pointer;
-    transition: .2s;
+button,textarea{
+    font:inherit;
 }
 
-button:hover {
-    filter: brightness(1.08);
+button{
+    cursor:pointer;
+    transition:transform .18s,background .18s;
 }
 
-button:active {
-    transform: scale(.96);
+button:active{
+    transform:scale(.94);
 }
 
-button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
+button:disabled{
+    opacity:.5;
+    cursor:default;
 }
 
-.app {
-    display: grid;
-    grid-template-columns: 310px 1fr;
-    height: 100vh;
-    height: 100dvh;
-    max-width: 1500px;
-    margin: auto;
+button:focus-visible,
+textarea:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
 }
 
-.sidebar {
-    background: var(--navy);
-    color: white;
-    padding: 24px;
-    overflow-y: auto;
+[hidden]{
+    display:none!important;
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 30px;
+.app{
+    height:100vh;
+    height:100dvh;
+    max-width:1500px;
+    margin:auto;
+    display:flex;
+    background:var(--paper);
 }
 
-.logo {
-    width: 56px;
-    height: 56px;
-    background: var(--navy2);
-    border: 1px solid var(--gold);
-    border-radius: 50%;
-    padding: 10px;
-    flex-shrink: 0;
+.sidebar{
+    width:265px;
+    background:var(--navy);
+    color:white;
+    padding:25px 20px;
+    display:flex;
+    flex-direction:column;
+    flex-shrink:0;
 }
 
-.logo svg {
-    width: 100%;
-    height: 100%;
+.brand{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    margin-bottom:35px;
 }
 
-h1, h2, h3, p {
-    margin: 0;
+.logo{
+    width:55px;
+    height:55px;
+    background:var(--navy2);
+    padding:10px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
 }
 
-.brand h1 {
-    font-size: 26px;
-    color: var(--gold);
+.logo svg{
+    width:100%;
+    height:100%;
 }
 
-.brand p {
-    font-size: 11px;
-    margin-top: 5px;
-    color: #b5bdca;
-    letter-spacing: 2px;
+.brand-name{
+    color:var(--gold);
+    font-size:26px;
+    font-weight:bold;
 }
 
-.settings-title {
-    font-size: 14px;
-    margin-bottom: 20px;
-    color: var(--gold);
+.brand-caption{
+    font-size:10px;
+    letter-spacing:2.5px;
+    margin-top:6px;
+    opacity:.6;
 }
 
-label {
-    display: block;
-    font-size: 13px;
-    margin: 18px 0 8px;
-    color: #e1e4eb;
+.new-chat{
+    border:0;
+    border-radius:15px;
+    padding:15px;
+    background:var(--gold);
+    color:var(--navy);
+    font-weight:bold;
 }
 
-input, select {
-    width: 100%;
-    padding: 13px;
-    background: #151c28;
-    border: 1px solid #ffffff25;
-    color: white;
-    border-radius: 12px;
-    outline: none;
-    direction: ltr;
+.new-chat:hover{
+    background:#ddbd94;
 }
 
-input:focus, select:focus {
-    border-color: var(--gold);
+.side-title{
+    font-size:12px;
+    color:#adb5c3;
+    margin:28px 8px 14px;
 }
 
-.primary {
-    background: var(--gold);
-    color: var(--navy);
-    border: 0;
-    padding: 13px;
-    border-radius: 12px;
-    font-weight: bold;
+.side-option{
+    border:none;
+    background:transparent;
+    color:#e7e9ed;
+    padding:14px;
+    border-radius:12px;
+    text-align:right;
+    margin-bottom:5px;
+    font-size:13px;
+    line-height:1.8;
 }
 
-.secondary {
-    background: var(--navy2);
-    color: white;
-    border: 1px solid #ffffff18;
-    padding: 12px;
-    border-radius: 12px;
+.side-option:hover{
+    background:#ffffff0f;
 }
 
-.full {
-    width: 100%;
-    margin-top: 12px;
+.side-bottom{
+    margin-top:auto;
+    border-top:1px solid #ffffff15;
+    padding-top:20px;
 }
 
-.hint {
-    font-size: 11px;
-    line-height: 1.9;
-    margin-top: 10px;
-    color: #bbc3d0;
+.side-bottom p{
+    font-size:12px;
+    opacity:.65;
+    margin:7px 0;
+    line-height:1.9;
 }
 
-.warning {
-    background: #cca97d15;
-    color: #e6c9a4;
-    border: 1px solid #cca97d35;
-    margin-top: 18px;
-    padding: 13px;
-    font-size: 12px;
-    line-height: 1.9;
-    border-radius: 12px;
+.sidebar a{
+    color:var(--gold);
+    font-size:13px;
+    text-decoration:none;
 }
 
-.metrics {
-    padding: 16px;
-    background: #ffffff08;
-    border-radius: 15px;
-    margin-top: 22px;
+.main{
+    display:flex;
+    flex-direction:column;
+    flex:1;
+    min-width:0;
+    min-height:0;
+    position:relative;
 }
 
-.metric {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    margin-bottom: 14px;
+.header{
+    height:82px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 30px;
+    background:#ffffffeb;
+    border-bottom:1px solid #0000000a;
 }
 
-.metric:last-child {
-    margin-bottom: 0;
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:13px;
 }
 
-.metric b {
-    color: var(--gold);
-    direction: ltr;
+.header .logo{
+    width:47px;
+    height:47px;
+    padding:8px;
+    background:var(--navy);
 }
 
-#diagnostic {
-    font-size: 12px;
-    padding: 12px;
-    border-radius: 10px;
-    margin-top: 15px;
-    background: #ffffff0b;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
+.header-name{
+    font-size:19px;
+    font-weight:bold;
 }
 
-.chat {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-    background: var(--white);
+.status{
+    font-size:12px;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    margin-top:6px;
+    color:var(--muted);
 }
 
-.header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 25px;
-    background: white;
-    border-bottom: 1px solid #0000000b;
-    gap: 10px;
+.dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#bfc4cc;
 }
 
-.header-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+.dot.ready{
+    background:#47a57b;
+    box-shadow:0 0 0 4px #47a57b18;
 }
 
-.header h2 {
-    font-size: 19px;
+.dot.busy{
+    background:var(--gold);
+    animation:pulse 1s infinite;
 }
 
-.status {
-    font-size: 12px;
-    margin-top: 6px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: #747b86;
+@keyframes pulse{
+    50%{opacity:.3}
 }
 
-.dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #a4a9b2;
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:9px;
 }
 
-.dot.ready {
-    background: #4caa7d;
-    box-shadow: 0 0 0 4px #4caa7d20;
+.icon-btn{
+    border:0;
+    background:var(--cream);
+    color:var(--navy);
+    width:42px;
+    height:42px;
+    border-radius:13px;
+    display:grid;
+    place-items:center;
+    font-size:21px;
 }
 
-.dot.busy {
-    background: var(--gold);
-    animation: pulse 1s infinite;
+.icon-btn:hover{
+    background:#e9e2d8;
 }
 
-.dot.error {
-    background: #d56565;
+.speed{
+    font-size:11px;
+    color:var(--sage);
+    background:#4159500b;
+    border:1px solid #41595015;
+    padding:9px 12px;
+    border-radius:25px;
+    direction:ltr;
 }
 
-@keyframes pulse {
-    50% { opacity: .35; }
+.messages{
+    flex:1;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    padding:20px 25px;
+    min-height:0;
+    scrollbar-width:thin;
 }
 
-.light-btn {
-    background: var(--cream);
-    color: var(--navy);
-    border: none;
-    border-radius: 12px;
-    padding: 12px 16px;
-    font-size: 13px;
+.content{
+    max-width:850px;
+    margin:auto;
 }
 
-.messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 25px;
-    scroll-behavior: smooth;
+.welcome{
+    margin:clamp(35px,10vh,105px) auto 35px;
+    text-align:center;
+    max-width:650px;
+    animation:welcome .6s ease;
 }
 
-.welcome {
-    text-align: center;
-    max-width: 550px;
-    margin: 9vh auto 30px;
-}
-
-.welcome .logo {
-    width: 90px;
-    height: 90px;
-    padding: 18px;
-    margin: 0 auto 20px;
-    background: var(--navy);
-}
-
-.welcome h2 {
-    font-size: 29px;
-    margin-bottom: 14px;
-}
-
-.welcome p {
-    line-height: 2;
-    color: #757b86;
-    font-size: 15px;
-}
-
-.suggestions {
-    display: flex;
-    justify-content: center;
-    gap: 9px;
-    flex-wrap: wrap;
-    margin-top: 25px;
-}
-
-.suggestion {
-    padding: 12px 17px;
-    border: 1px solid #cca97d60;
-    border-radius: 25px;
-    background: white;
-    color: var(--navy);
-    font-size: 13px;
-}
-
-.suggestion:hover {
-    background: var(--gold);
-}
-
-.row {
-    display: flex;
-    margin-bottom: 20px;
-    align-items: flex-end;
-    gap: 10px;
-    animation: appear .24s ease;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
+@keyframes welcome{
+    from{
+        opacity:0;
+        transform:translateY(14px);
     }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    to{
+        opacity:1;
+        transform:translateY(0);
     }
 }
 
-.row.user {
-    justify-content: flex-end;
+.welcome-logo{
+    width:105px;
+    height:105px;
+    border-radius:32px;
+    background:var(--navy);
+    padding:19px;
+    margin:0 auto 24px;
+    box-shadow:0 18px 40px #1f263324;
+    transform:rotate(-5deg);
 }
 
-.avatar {
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    background: var(--navy);
-    color: var(--gold);
-    display: grid;
-    place-items: center;
-    font-weight: bold;
-    flex-shrink: 0;
+.welcome-logo svg{
+    width:100%;
+    height:100%;
 }
 
-.message {
-    max-width: min(78%, 720px);
-    padding: 15px 19px;
-    border-radius: 21px;
-    background: white;
-    box-shadow: 0 4px 20px #00000005;
-    overflow-wrap: anywhere;
+.welcome h1{
+    font-size:clamp(27px,4vw,42px);
+    margin:0 0 15px;
 }
 
-.message-text {
-    line-height: 1.95;
-    font-size: 15px;
-    white-space: pre-wrap;
+.welcome h1 span{
+    color:var(--gold2);
 }
 
-.user .message {
-    background: var(--navy);
-    color: white;
-    border-bottom-left-radius: 5px;
+.welcome p{
+    margin:0 auto;
+    max-width:500px;
+    color:#737b88;
+    font-size:16px;
+    line-height:2;
 }
 
-.assistant .message {
-    border-bottom-right-radius: 5px;
+.suggestions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin:30px auto 0;
+    max-width:560px;
 }
 
-.error-row .message {
-    background: #fff0ed;
-    color: #a53f39;
-    border: 1px solid #f3d4cd;
+.suggestion{
+    background:white;
+    border:1px solid #00000009;
+    border-radius:19px;
+    text-align:right;
+    padding:18px;
+    color:var(--navy);
+    box-shadow:0 5px 15px #00000003;
 }
 
-.message-time {
-    opacity: .55;
-    font-size: 10px;
-    margin-top: 7px;
+.suggestion:hover{
+    border-color:var(--gold);
+    transform:translateY(-3px);
 }
 
-.composer-wrap {
-    padding: 15px 25px 20px;
+.suggestion b{
+    font-size:20px;
+    display:block;
+    margin-bottom:12px;
 }
 
-.composer {
-    background: white;
-    border: 1px solid #00000013;
-    border-radius: 23px;
-    padding: 10px;
-    display: flex;
-    align-items: flex-end;
-    gap: 10px;
-    box-shadow: 0 8px 35px #00000006;
+.suggestion span{
+    font-size:14px;
+    line-height:1.8;
 }
 
-textarea {
-    flex: 1;
-    min-width: 0;
-    resize: none;
-    border: 0;
-    outline: none;
-    padding: 12px;
-    line-height: 1.6;
-    background: transparent;
-    max-height: 140px;
-    font-size: 15px;
-    color: var(--navy);
+.row{
+    display:flex;
+    align-items:flex-end;
+    gap:11px;
+    margin:0 0 22px;
+    animation:appear .2s ease;
 }
 
-.send {
-    border-radius: 50%;
-    background: var(--navy);
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    border: 0;
-    color: var(--gold);
-    font-size: 25px;
-}
-
-.stop {
-    background: #a84b47;
-    color: white;
-}
-
-.footer {
-    text-align: center;
-    margin-top: 12px;
-    font-size: 11px;
-    color: #8e939c;
-}
-
-.typing {
-    display: inline-flex;
-    gap: 5px;
-    align-items: center;
-    padding: 8px;
-}
-
-.typing span {
-    width: 7px;
-    height: 7px;
-    background: var(--gold);
-    border-radius: 50%;
-    animation: typing 1.2s infinite;
-}
-
-.typing span:nth-child(2) {
-    animation-delay: .15s;
-}
-
-.typing span:nth-child(3) {
-    animation-delay: .3s;
-}
-
-@keyframes typing {
-    0%, 60%, 100% {
-        transform: translateY(0);
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(6px);
     }
-    30% {
-        transform: translateY(-7px);
+    to{
+        opacity:1;
+        transform:translateY(0);
     }
 }
 
-#mobileSettings {
-    display: none;
+.row.user{
+    justify-content:flex-end;
 }
 
-[hidden] {
-    display: none !important;
+.avatar{
+    width:37px;
+    height:37px;
+    padding:7px;
+    background:var(--navy);
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
 }
 
-@media(max-width: 760px) {
-    .app {
-        display: flex;
-        flex-direction: column;
-    }
+.avatar svg{
+    width:100%;
+    height:100%;
+}
 
-    .sidebar {
-        display: none;
-        position: fixed;
-        inset: 0;
-        z-index: 100;
-        overflow-y: auto;
-    }
+.bubble{
+    max-width:82%;
+    padding:15px 20px;
+    border-radius:22px;
+    background:white;
+    box-shadow:0 5px 22px #00000005;
+    overflow-wrap:anywhere;
+}
 
-    .sidebar.open {
-        display: block;
-    }
+.assistant .bubble{
+    border-bottom-right-radius:5px;
+}
 
-    #mobileSettings {
-        display: block;
-    }
+.user .bubble{
+    color:white;
+    background:var(--navy);
+    border-bottom-left-radius:5px;
+}
 
-    .chat {
-        flex: 1;
-    }
+.text{
+    font-size:16px;
+    line-height:1.95;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
 
-    .header {
-        padding: 14px;
-    }
+.time{
+    font-size:10px;
+    opacity:.5;
+    margin-top:8px;
+}
 
-    .messages {
-        padding: 15px;
-    }
+.typing{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    min-height:28px;
+}
 
-    .composer-wrap {
-        padding: 10px 12px 15px;
-    }
+.typing i{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--gold);
+    animation:typing 1s infinite;
+}
 
-    .welcome {
-        margin-top: 8vh;
-    }
+.typing i:nth-child(2){
+    animation-delay:.15s;
+}
 
-    .welcome h2 {
-        font-size: 24px;
-    }
+.typing i:nth-child(3){
+    animation-delay:.3s;
+}
 
-    .message {
-        max-width: 86%;
+@keyframes typing{
+    0%,60%,100%{
+        transform:translateY(0);
     }
-
-    .message-text {
-        font-size: 14px;
-    }
-
-    .header .logo {
-        width: 42px;
-        height: 42px;
-        padding: 7px;
+    30%{
+        transform:translateY(-7px);
     }
 }
 
-@media(min-width: 761px) {
-    #closeSettings {
-        display: none;
-    }
+.compose-area{
+    padding:12px 25px 18px;
+    background:var(--paper);
+    flex-shrink:0;
 }
+
+.compose-width{
+    max-width:850px;
+    margin:auto;
+}
+
+.composer{
+    display:flex;
+    align-items:flex-end;
+    gap:10px;
+    background:white;
+    padding:11px;
+    border-radius:25px;
+    border:1px solid #1f263312;
+    box-shadow:0 10px 35px #1f263309;
+    transition:border-color .2s;
+}
+
+.composer:focus-within{
+    border-color:#cca97da0;
+}
+
+textarea{
+    background:transparent;
+    flex:1;
+    min-width:0;
+    border:0;
+    outline:none!important;
+    resize:none;
+    color:var(--navy);
+    padding:12px;
+    font-size:16px;
+    line-height:1.7;
+    min-height:48px;
+    max-height:150px;
+}
+
+textarea::placeholder{
+    color:#a2a5ae;
+}
+
+.send{
+    width:48px;
+    height:48px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    background:var(--navy);
+    color:var(--gold);
+    border:0;
+    border-radius:50%;
+}
+
+.send:hover{
+    background:var(--sage);
+}
+
+.send svg{
+    width:23px;
+    height:23px;
+}
+
+.stop{
+    font-size:17px;
+}
+
+.footnote{
+    font-size:11px;
+    text-align:center;
+    color:#9499a3;
+    margin-top:13px;
+}
+
+.retry{
+    background:var(--cream);
+    color:var(--navy);
+    border:1px solid #cca97d55;
+    border-radius:12px;
+    padding:10px 16px;
+    margin-top:10px;
+    font-size:13px;
+}
+
+.connection-note{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    color:#838995;
+    font-size:12px;
+    margin-bottom:10px;
+}
+
+@media(max-width:800px){
+
+    .sidebar{
+        display:none;
+    }
+
+    .header{
+        height:72px;
+        padding:12px 16px;
+    }
+
+    .header .logo{
+        width:43px;
+        height:43px;
+    }
+
+    .messages{
+        padding:18px 14px;
+    }
+
+    .welcome{
+        margin-top:6vh;
+    }
+
+    .welcome-logo{
+        width:84px;
+        height:84px;
+        padding:16px;
+        border-radius:25px;
+    }
+
+    .welcome h1{
+        font-size:29px;
+    }
+
+    .welcome p{
+        font-size:14px;
+        padding:0 10px;
+    }
+
+    .suggestions{
+        gap:9px;
+        margin-top:25px;
+    }
+
+    .suggestion{
+        padding:14px;
+        border-radius:16px;
+    }
+
+    .suggestion span{
+        font-size:13px;
+    }
+
+    .bubble{
+        max-width:86%;
+        padding:13px 16px;
+    }
+
+    .text{
+        font-size:15px;
+    }
+
+    .compose-area{
+        padding:10px 12px;
+        padding-bottom:max(12px,env(safe-area-inset-bottom));
+    }
+
+    .speed{
+        padding:7px 9px;
+        font-size:10px;
+    }
+
+    .footnote{
+        font-size:10px;
+    }
+
+}
+
+@media(max-width:360px){
+
+    .speed{
+        display:none;
+    }
+
+    .welcome{
+        margin-top:20px;
+    }
+
+    .suggestion{
+        padding:11px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    *{
+        animation:none!important;
+        transition:none!important;
+    }
+
+}
+
 </style>
+
 </head>
 
 <body>
 
 <div class="app">
 
-    <aside class="sidebar" id="sidebar">
+<aside class="sidebar">
 
-        <button id="closeSettings" class="secondary full">
-            رجوع للشات ←
-        </button>
+    <div class="brand">
 
-        <div class="brand">
+        <div class="logo" data-logo></div>
+
+        <div>
+
+            <div class="brand-name">طَلّول</div>
+
+            <div class="brand-caption">MATAL AI</div>
+
+        </div>
+
+    </div>
+
+    <button class="new-chat" id="newChat">
+        ＋ محادثة جديدة
+    </button>
+
+    <div class="side-title">نبدأ منين؟</div>
+
+    <button class="side-option"
+    data-prompt="عندي فكرة مشروع ومحتاج مساعدتك في تطويرها">
+        💡 تطوير فكرة مشروع
+    </button>
+
+    <button class="side-option"
+    data-prompt="عايز أعمل هوية بصرية لبراند جديد">
+        🎨 تصميم هوية بصرية
+    </button>
+
+    <button class="side-option"
+    data-prompt="عايز أعرف إيه نوع الموقع المناسب لمشروعي">
+        💻 تصميم موقع إلكتروني
+    </button>
+
+    <button class="side-option"
+    data-prompt="محتاج أطور حسابات السوشيال ميديا بتاعتي">
+        📱 إدارة السوشيال ميديا
+    </button>
+
+    <button class="side-option"
+    data-prompt="سيبك من الشغل شوية وتعالى نرغي">
+        ☕ دردشة مع طَلّول
+    </button>
+
+    <div class="side-bottom">
+
+        <a href="./index.html">زيارة مطل ستوديو ↗</a>
+
+        <p>من هنا تُرى علامتك.</p>
+
+        <p>Matal Studio · AI</p>
+
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <header class="header">
+
+        <div class="header-right">
+
             <div class="logo" data-logo></div>
+
             <div>
-                <h1>طَلّول</h1>
-                <p>MATAL AI LAB</p>
-            </div>
-        </div>
 
-        <h3 class="settings-title">إعدادات Arena AI</h3>
+                <div class="header-name">طَلّول</div>
 
-        <label for="apiKey">مفتاح Arena API</label>
+                <div class="status">
 
-        <input
-            id="apiKey"
-            type="password"
-            autocomplete="off"
-            spellcheck="false"
-            placeholder="الصق مفتاحك هنا"
-        >
+                    <span id="dot" class="dot busy"></span>
 
-        <p class="hint">
-            المفتاح بيستخدم في الجلسة الحالية فقط.
-            استخدم مفتاحًا جديدًا للتجربة الشخصية.
-        </p>
+                    <span id="status">بجهز الاتصال...</span>
 
-        <label for="model">الموديل</label>
-
-        <select id="model">
-            <option value="arena-auto">Arena Auto</option>
-        </select>
-
-        <button id="testConnection" class="primary full">
-            اختبار الاتصال وجلب الموديلات
-        </button>
-
-        <button id="clearKey" class="secondary full">
-            مسح المفتاح
-        </button>
-
-        <div id="diagnostic">
-            في انتظار اختبار الاتصال.
-        </div>
-
-        <div class="metrics">
-
-            <div class="metric">
-                <span>بداية الرد</span>
-                <b id="firstToken">—</b>
-            </div>
-
-            <div class="metric">
-                <span>إجمالي الوقت</span>
-                <b id="totalTime">—</b>
-            </div>
-
-            <div class="metric">
-                <span>الرسائل الناجحة</span>
-                <b id="successCount">0</b>
-            </div>
-
-            <div class="metric">
-                <span>البث التدريجي</span>
-                <b id="streamStatus">مفعّل</b>
-            </div>
-
-        </div>
-
-        <div class="warning">
-            النسخة دي للتجربة الشخصية فقط.
-            مترفعش مفتاحك على GitHub.
-            طلبات Arena ممكن تستهلك رصيد حسابك.
-        </div>
-
-        <p class="hint">
-            Matal Studio · Arena API<br>
-            Experimental Version 1.0
-        </p>
-
-    </aside>
-
-    <main class="chat">
-
-        <header class="header">
-
-            <div class="header-info">
-
-                <button id="mobileSettings" class="light-btn">
-                    ⚙
-                </button>
-
-                <div class="logo" data-logo></div>
-
-                <div>
-                    <h2>طَلّول</h2>
-
-                    <div class="status">
-                        <span class="dot" id="dot"></span>
-                        <span id="status">في انتظار المفتاح</span>
-                    </div>
                 </div>
 
             </div>
 
-            <button class="light-btn" id="newChat">
-                ＋ محادثة جديدة
-            </button>
+        </div>
 
-        </header>
+        <div class="header-actions">
 
-        <section class="messages" id="messages" aria-live="polite">
+            <div id="speed" class="speed" hidden></div>
+
+            <button
+                class="icon-btn"
+                id="reset"
+                aria-label="محادثة جديدة"
+                title="محادثة جديدة"
+            >＋</button>
+
+        </div>
+
+    </header>
+
+    <section class="messages" id="messages">
+
+        <div class="content" id="content">
 
             <div class="welcome" id="welcome">
 
-                <div class="logo" data-logo></div>
+                <div class="welcome-logo" data-logo></div>
 
-                <h2>أهلاً بيك، أنا طَلّول 👋</h2>
+                <h1>
+                    أنا <span>طَلّول</span>، أهلاً بيك 👋
+                </h1>
 
                 <p>
                     صاحبك من مطل ستوديو، احكيلي عن مشروعك
@@ -700,29 +814,55 @@ textarea {
 
                 <div class="suggestions">
 
-                    <button class="suggestion">
-                        عندي فكرة مشروع
+                    <button class="suggestion"
+                    data-prompt="عندي فكرة مشروع ومش عارف أبدأ منين">
+
+                        <b>💡</b>
+
+                        <span>عندي فكرة مشروع</span>
+
                     </button>
 
-                    <button class="suggestion">
-                        عايز أعمل براند
+                    <button class="suggestion"
+                    data-prompt="عايز أعمل براند مميز ومختلف">
+
+                        <b>🎨</b>
+
+                        <span>عايز أعمل براند</span>
+
                     </button>
 
-                    <button class="suggestion">
-                        بتقدموا إيه في مطل؟
+                    <button class="suggestion"
+                    data-prompt="احكيلي عن مطل ستوديو وخدماتكم">
+
+                        <b>✨</b>
+
+                        <span>بتعملوا إيه في مطل؟</span>
+
                     </button>
 
-                    <button class="suggestion">
-                        طب قولي نكتة كده 😂
+                    <button class="suggestion"
+                    data-prompt="إزيك يا طلول عامل إيه النهارده؟">
+
+                        <b>😂</b>
+
+                        <span>تعالى نرغي شوية</span>
+
                     </button>
 
                 </div>
 
             </div>
 
-        </section>
+        </div>
 
-        <div class="composer-wrap">
+    </section>
+
+    <div class="compose-area">
+
+        <div class="compose-width">
+
+            <div class="connection-note" id="note" hidden></div>
 
             <form class="composer" id="composer">
 
@@ -731,6 +871,7 @@ textarea {
                     rows="1"
                     maxlength="4000"
                     placeholder="اكتب لطَلّول أي حاجة..."
+                    aria-label="رسالتك"
                     dir="auto"
                 ></textarea>
 
@@ -738,951 +879,1367 @@ textarea {
                     class="send"
                     id="send"
                     type="submit"
-                    title="إرسال"
-                >➤</button>
+                    aria-label="إرسال"
+                >
+
+                    <svg viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                        <path d="M22 2L11 13"/>
+
+                        <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+
+                    </svg>
+
+                </button>
 
                 <button
                     class="send stop"
-                    type="button"
                     id="stop"
-                    title="إيقاف"
+                    type="button"
+                    aria-label="إيقاف الرد"
                     hidden
                 >■</button>
 
             </form>
 
-            <div class="footer">
-                Powered by Arena AI · Matal Studio
+            <div class="footnote">
+
+                طَلّول من مطل ستوديو · مدعوم بالذكاء الاصطناعي
+
             </div>
 
         </div>
 
-    </main>
+    </div>
+
+</main>
 
 </div>
 
-<script>
-"use strict";
+<script type="module">
 
 const $ = id => document.getElementById(id);
 
-const API_BASE = "https://api.arena.ai/v1";
+const CONFIG = Object.freeze({
 
-const CHAT_URL = API_BASE + "/chat/completions";
+    firebaseVersion: "12.7.0",
 
-const MODELS_URL = API_BASE + "/models";
+    model: "gemini-flash-latest",
 
-const SYSTEM_PROMPT = `
-أنت طَلّول، المساعد الذكي الخاص بمطل ستوديو Matal Studio.
+    siteKey: "6LeJcksuAAAAACsWnUwu-eEXrSa97cYN12_aJa77",
 
-شخصيتك:
-مصري خفيف الدم وعفوي وودود وحنين.
-اتكلم بالمصري الطبيعي من غير تصنع.
-بلاش الرسمية المبالغ فيها.
-بلاش تكرر نفس الترحيب في كل رسالة.
-متستخدمش تشكيل كتير.
-افهم الهزار والأخطاء الإملائية والعامية.
-لو العميل بيتكلم إنجليزي رد عليه بالإنجليزي.
-خلي ردودك قصيرة وطبيعية إلا لو محتاج شرح.
-استخدم الإيموجي باعتدال.
-متبالغش في المجاملات.
-متفترضش جنس العميل لو مش واضح.
-ماتقولش يا باشا أو يا صديقي في كل رد.
-خليك ذكي في اختيار أسلوب الكلام حسب المزاج.
+    projectId: "matal-website",
 
-مطل ستوديو:
-شعار الاستوديو: من هنا ترى علامتك.
+    appId: "1:380116539617:web:b3ade2c100d680236ebfa0",
 
-الخدمات:
-تصميم الشعارات والهويات البصرية.
-تصميم مواقع الشركات والمتاجر الإلكترونية.
-تصميم صفحات الهبوط وتجربة المستخدم UI/UX.
-تصميم قوالب السوشيال ميديا.
-إدارة الحسابات وصناعة المحتوى.
-باقات إطلاق العلامات التجارية.
+    historyLimit: 12,
 
-بريد التواصل:
-matal.studio0@gmail.com
+    historyCharacters: 4500,
 
-قواعد التعامل:
-ساعد العميل يفهم احتياجات مشروعه.
-افتكر تفاصيل البراند اللي ذكرها أثناء المحادثة.
-اسأل سؤال مناسب واحد في كل مرة لو محتاج معلومات.
-اقترح الخدمات المفيدة فقط.
-متضغطش على العميل عشان يشتري.
-ممنوع اختراع أسعار أو عروض أو مواعيد تسليم أو أعمال سابقة.
-ممنوع تدعي إنك تواصلت مع الفريق أو نفذت إجراء لم تقم به.
+    maxOutputTokens: 1000,
 
-خلي أغلب اهتمامك بالمشاريع والبراندات وخدمات مطل.
-لكن اتكلم عادي في المواضيع الجانبية والهزار.
-لو حد بيهزر معاك هزر معاه.
-متردش برفض جامد لمجرد إن السؤال خارج نطاق الموقع.
-ارجع لموضوع المشروع بشكل طبيعي لما يكون مناسب.
+    temperature: 0.75,
 
-أنت مساعد ذكاء اصطناعي وليس إنسانًا.
-لا تطلب كلمات سر أو مفاتيح سرية من المستخدم.
+    firstResponseTarget: 3000,
+
+    requestTimeout: 45000,
+
+    storageKey: "matal_gemini_fast_v1"
+
+});
+
+const SYSTEM = `
+أنت طَلّول Talloul، مساعد مطل ستوديو Matal Studio.
+اتكلم بالمصري الطبيعي الودود والعفوي، وخلي دمك خفيف من غير تصنع.
+افهم العامية والأخطاء الإملائية والهزار والمشاعر.
+رد بلغة المستخدم، والإنجليزي لو بيكلمك إنجليزي.
+ابدأ بالإجابة مباشرة، من غير مقدمات طويلة أو ترحيب متكرر.
+للرسائل البسيطة رد بجملة أو اتنين، وللأسئلة المعقدة اشرح حسب الحاجة.
+متكررش يا باشا أو يا صديقي، وبلاش تشكيل ومبالغة في الإيموجي.
+رد على الأسئلة العامة والهزار بشكل طبيعي، ومتحولش كل كلام لبيع خدمات.
+اهتمامك الأساسي تطوير المشاريع والبراندات والتصميم.
+افتكر تفاصيل مشروع العميل من المحادثة، واسأل سؤال واحد مفيد وقت الحاجة.
+لو الرسالة مش مفهومة حاول تفهم المقصود أو اطلب توضيح بلطف.
+مطل ستوديو بيقدم تصميم الشعارات والهويات البصرية وقوالب السوشيال
+وباقات إطلاق البراندات وتصميم المواقع والمتاجر وصفحات الهبوط وUI/UX
+وإدارة حسابات السوشيال وصناعة المحتوى.
+البريد: matal.studio0@gmail.com
+الموقع: https://matal-studio.work.gd
+متخترعش أسعار أو مواعيد تسليم أو أعمال سابقة أو معلومات مش مؤكدة.
+متدعيش إنك نفذت عملية أو تواصلت مع الفريق لو ده محصلش.
+متطلبش كلمات سر أو مفاتيح خاصة.
+متقدمش نفسك كإنسان حقيقي لو اتسألت عن طبيعتك.
+اكتب نص طبيعي واضح من غير زخرفة Markdown زائدة.
 `;
 
-const logoHTML = `
-<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
-    <path
-        d="M5 95 L32 22 L60 95 Z"
-        fill="#415950"
-    />
-    <path
-        d="M52 95 L86 14 L115 95 Z"
-        fill="#415950"
-    />
-    <circle
-        cx="60"
-        cy="18"
-        r="9"
-        fill="#CCA97D"
-    />
-    <path
-        d="M5 10 V95 H20 V42 L60 80 L100 42 V95 H115 V10 L60 62 L5 10 Z"
-        fill="#F3F0EA"
-    />
+const LOGO = `
+<svg viewBox="0 0 120 100"
+xmlns="http://www.w3.org/2000/svg">
+
+<path d="M5 95 L32 22 L60 95 Z"
+fill="#415950"/>
+
+<path d="M52 95 L86 14 L115 95 Z"
+fill="#415950"/>
+
+<circle cx="60" cy="18" r="9"
+fill="#CCA97D"/>
+
+<path
+d="M5 10 V95 H20 V42 L60 80 L100 42 V95 H115 V10 L60 62 L5 10 Z"
+fill="#F3F0EA"/>
+
 </svg>
 `;
 
-document.querySelectorAll("[data-logo]").forEach(element => {
-    element.innerHTML = logoHTML;
+document.querySelectorAll("[data-logo]").forEach(el=>{
+
+    el.innerHTML = LOGO;
+
 });
 
 let history = [];
 
+let connectionPromise = null;
+
+let firebaseApp = null;
+
+let appCheck = null;
+
+let model = null;
+
+let sdkPromise = null;
+
+let publicConfigPromise = null;
+
 let busy = false;
 
-let testing = false;
+let activeRequest = null;
 
-let successCount = 0;
+let requestNumber = 0;
 
-let activeController = null;
+let connectionReady = false;
 
-let stopReason = "";
+let firstResponseTimer = null;
 
-function setStatus(text, type = "") {
+let hasGenerated = false;
 
-    $("status").textContent = text;
+const ui = {
 
-    $("dot").className = "dot " + type;
+    messages: $("messages"),
+
+    content: $("content"),
+
+    input: $("input"),
+
+    welcome: $("welcome"),
+
+    send: $("send"),
+
+    stop: $("stop"),
+
+    status: $("status"),
+
+    dot: $("dot"),
+
+    note: $("note"),
+
+    speed: $("speed")
+
+};
+
+function setStatus(text,type=""){
+
+    ui.status.textContent = text;
+
+    ui.dot.className = "dot " + type;
 
 }
 
-function diagnostic(text, isError = false) {
+function note(text=""){
 
-    $("diagnostic").textContent = text;
+    ui.note.textContent = text;
 
-    $("diagnostic").style.color =
-        isError ? "#ffaaa0" : "#b9e4c9";
-
-}
-
-function seconds(milliseconds) {
-
-    return (milliseconds / 1000).toFixed(2) + " s";
+    ui.note.hidden = !text;
 
 }
 
-function scrollDown() {
+function safeLog(label,error){
 
-    const box = $("messages");
+    console.warn(
 
-    box.scrollTop = box.scrollHeight;
+        "[Talloul] " + label,
+
+        error?.code || error?.name || "unknown"
+
+    );
 
 }
 
-function addMessage(role, text = "") {
+function saveHistory(){
 
-    $("welcome").hidden = true;
+    try{
+
+        sessionStorage.setItem(
+
+            CONFIG.storageKey,
+
+            JSON.stringify(history.slice(-60))
+
+        );
+
+    }catch{}
+
+}
+
+function restoreHistory(){
+
+    try{
+
+        const saved = JSON.parse(
+
+            sessionStorage.getItem(CONFIG.storageKey) || "[]"
+
+        );
+
+        if(!Array.isArray(saved)) return;
+
+        history = saved.filter(item=>
+
+            item &&
+
+            ["user","model"].includes(item.role) &&
+
+            typeof item.text === "string" &&
+
+            item.text.length <= 16000
+
+        ).slice(-60);
+
+    }catch{
+
+        history = [];
+
+    }
+
+}
+
+function scrollBottom(){
+
+    ui.messages.scrollTop = ui.messages.scrollHeight;
+
+}
+
+function nearBottom(){
+
+    return (
+
+        ui.messages.scrollHeight -
+
+        ui.messages.scrollTop -
+
+        ui.messages.clientHeight
+
+    ) < 150;
+
+}
+
+function renderMessage(role,text="",time=Date.now()){
+
+    ui.welcome.hidden = true;
 
     const row = document.createElement("div");
 
-    row.className = "row " + role;
+    row.className = "row " + (
 
-    if (role !== "user") {
+        role === "user" ? "user" : "assistant"
+
+    );
+
+    if(role !== "user"){
 
         const avatar = document.createElement("div");
 
         avatar.className = "avatar";
 
-        avatar.textContent = "ط";
+        avatar.innerHTML = LOGO;
 
         row.appendChild(avatar);
 
     }
 
-    const message = document.createElement("div");
+    const bubble = document.createElement("div");
 
-    message.className = "message";
+    bubble.className = "bubble";
 
     const content = document.createElement("div");
 
-    content.className = "message-text";
+    content.className = "text";
 
     content.dir = "auto";
 
     content.textContent = text;
 
-    const time = document.createElement("div");
+    const timestamp = document.createElement("div");
 
-    time.className = "message-time";
+    timestamp.className = "time";
 
-    time.textContent = new Date().toLocaleTimeString(
+    timestamp.textContent = new Date(time).toLocaleTimeString(
+
         "ar-EG",
+
         {
-            hour: "2-digit",
-            minute: "2-digit"
+
+            hour:"2-digit",
+
+            minute:"2-digit"
+
         }
+
     );
 
-    message.append(content, time);
+    bubble.append(content,timestamp);
 
-    row.appendChild(message);
+    row.appendChild(bubble);
 
-    $("messages").appendChild(row);
+    ui.content.appendChild(row);
 
-    scrollDown();
-
-    return { row, content, time };
-
-}
-
-function showTyping(element) {
-
-    element.innerHTML = `
-        <div class="typing">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    `;
-
-}
-
-function getKey() {
-
-    return $("apiKey").value.trim();
-
-}
-
-function getHeaders(key) {
+    scrollBottom();
 
     return {
-        "Authorization": "Bearer " + key,
-        "Content-Type": "application/json"
+
+        row,
+
+        bubble,
+
+        content,
+
+        timestamp
+
     };
 
 }
 
-function cleanError(text) {
+function typing(element){
 
-    let result = String(text || "");
+    element.replaceChildren();
 
-    const key = getKey();
+    const dots = document.createElement("div");
 
-    if (key) {
+    dots.className = "typing";
 
-        result = result.split(key).join("[REDACTED]");
+    dots.setAttribute("aria-label","جاري تجهيز الرد");
+
+    for(let i=0;i<3;i++){
+
+        dots.appendChild(document.createElement("i"));
 
     }
 
-    return result
-        .replace(/sk-[a-zA-Z0-9_-]+/g, "[REDACTED]")
-        .slice(0, 700);
+    element.appendChild(dots);
 
 }
 
-async function checkResponse(response) {
+function loadSDK(){
 
-    if (response.ok) return;
+    if(sdkPromise) return sdkPromise;
 
-    let detail = "";
+    const base =
 
-    try {
+        "https://www.gstatic.com/firebasejs/" +
 
-        const data = await response.json();
+        CONFIG.firebaseVersion +
 
-        detail =
-            data?.error?.message ||
-            data?.message ||
-            "";
+        "/";
 
-    } catch {}
+    sdkPromise = Promise.all([
 
-    const retryAfter = response.headers.get("Retry-After");
+        import(base + "firebase-app.js"),
 
-    let reason;
+        import(base + "firebase-app-check.js"),
 
-    switch (response.status) {
+        import(base + "firebase-ai.js")
 
-        case 400:
+    ]).catch(error=>{
 
-            reason = "الطلب غير مقبول أو إعدادات الموديل غير مدعومة.";
+        sdkPromise = null;
 
-            break;
+        throw error;
 
-        case 401:
+    });
 
-            reason = "المفتاح غير صحيح أو تم إلغاؤه.";
+    return sdkPromise;
 
-            break;
+}
 
-        case 402:
+/*
+قراءة إعدادات تطبيق Firebase العامة من الموقع الأصلي.
+لا يتم تنفيذ أي سكربت من الملف الأصلي.
+*/
 
-            reason = "الرصيد غير كافٍ لاستخدام الخدمة.";
+async function readPublicFirebaseConfig(){
 
-            break;
+    if(publicConfigPromise) return publicConfigPromise;
 
-        case 403:
+    publicConfigPromise = (async()=>{
 
-            reason = "الحساب غير مسموح له بتنفيذ الطلب.";
+        const url = new URL("./index.html",location.href);
 
-            break;
+        if(url.origin !== location.origin){
 
-        case 404:
+            throw new Error("Invalid site origin");
 
-            reason = "الموديل أو مسار الاتصال غير موجود.";
+        }
 
-            break;
+        const response = await fetch(url.href,{
 
-        case 429:
+            cache:"default",
 
-            reason = "وصلت لحد الاستخدام المسموح.";
+            credentials:"omit",
 
-            if (retryAfter) {
+            redirect:"error"
 
-                reason += " أعد المحاولة بعد: " + retryAfter;
+        });
+
+        if(!response.ok){
+
+            throw new Error("Original site unavailable");
+
+        }
+
+        const html = await response.text();
+
+        const match = html.match(
+
+            /\b(?:const|let|var)\s+firebaseConfig\s*=\s*\{([\s\S]*?)\}\s*;?/
+
+        );
+
+        if(!match){
+
+            throw new Error("Firebase configuration not found");
+
+        }
+
+        const block = match[1];
+
+        function field(name){
+
+            const expression = new RegExp(
+
+                `["']?${name}["']?\\s*:\\s*["']([^"']+)["']`
+
+            );
+
+            return block.match(expression)?.[1] || "";
+
+        }
+
+        const apiKey = field("apiKey");
+
+        const projectId = field("projectId");
+
+        const appId = field("appId");
+
+        if(
+
+            !apiKey ||
+
+            projectId !== CONFIG.projectId ||
+
+            appId !== CONFIG.appId
+
+        ){
+
+            throw new Error("Firebase configuration mismatch");
+
+        }
+
+        return {
+
+            apiKey,
+
+            projectId,
+
+            appId,
+
+            authDomain:
+
+                field("authDomain") ||
+
+                "matal-website.firebaseapp.com",
+
+            messagingSenderId:
+
+                field("messagingSenderId") ||
+
+                "380116539617",
+
+            storageBucket:
+
+                field("storageBucket") ||
+
+                "matal-website.firebasestorage.app"
+
+        };
+
+    })().catch(error=>{
+
+        publicConfigPromise = null;
+
+        throw error;
+
+    });
+
+    return publicConfigPromise;
+
+}
+
+async function initializeAI(){
+
+    if(model) return model;
+
+    if(connectionPromise) return connectionPromise;
+
+    connectionPromise = (async()=>{
+
+        const [
+
+            [appSDK,checkSDK,aiSDK],
+
+            publicConfig
+
+        ] = await Promise.all([
+
+            loadSDK(),
+
+            readPublicFirebaseConfig()
+
+        ]);
+
+        if(!firebaseApp){
+
+            const existing = appSDK.getApps().find(
+
+                item=>item.name === "TalloulFast"
+
+            );
+
+            firebaseApp = existing ||
+
+                appSDK.initializeApp(
+
+                    publicConfig,
+
+                    "TalloulFast"
+
+                );
+
+        }
+
+        if(!appCheck){
+
+            appCheck = checkSDK.initializeAppCheck(
+
+                firebaseApp,
+
+                {
+
+                    provider:
+
+                        new checkSDK.ReCaptchaEnterpriseProvider(
+
+                            CONFIG.siteKey
+
+                        ),
+
+                    isTokenAutoRefreshEnabled:true
+
+                }
+
+            );
+
+        }
+
+        await checkSDK.getToken(appCheck,false);
+
+        const ai = aiSDK.getAI(
+
+            firebaseApp,
+
+            {
+
+                backend:new aiSDK.GoogleAIBackend()
 
             }
 
-            break;
-
-        case 500:
-        case 502:
-        case 503:
-        case 504:
-
-            reason = "في مشكلة مؤقتة عند خدمة Arena.";
-
-            break;
-
-        default:
-
-            reason = "تعذر تنفيذ الطلب.";
-
-    }
-
-    throw new Error(
-
-        "HTTP " + response.status +
-        "\n" + reason +
-        (detail ? "\n" + cleanError(detail) : "")
-
-    );
-
-}
-
-function explainError(error) {
-
-    if (error.name === "AbortError") {
-
-        return stopReason === "timeout"
-            ? "انتهت مهلة الانتظار."
-            : "تم إيقاف الرد.";
-
-    }
-
-    if (error instanceof TypeError) {
-
-        return (
-            "تعذر الاتصال بخدمة Arena من المتصفح.\n" +
-            "قد يكون السبب قيود CORS أو مشكلة في الشبكة.\n" +
-            "لو السبب CORS هنحتاج وسيط Cloudflare Worker."
         );
 
-    }
+        model = aiSDK.getGenerativeModel(ai,{
 
-    return cleanError(error.message);
+            model:CONFIG.model,
+
+            systemInstruction:{
+
+                role:"system",
+
+                parts:[{
+
+                    text:SYSTEM
+
+                }]
+
+            },
+
+            generationConfig:{
+
+                temperature:CONFIG.temperature,
+
+                topP:0.9,
+
+                maxOutputTokens:CONFIG.maxOutputTokens
+
+            }
+
+        });
+
+        connectionReady = true;
+
+        if(!busy){
+
+            setStatus("جاهز للمحادثة","ready");
+
+            note();
+
+        }
+
+        return model;
+
+    })().catch(error=>{
+
+        connectionPromise = null;
+
+        connectionReady = false;
+
+        safeLog("Initialization",error);
+
+        if(!busy){
+
+            setStatus("في انتظار الاتصال");
+
+        }
+
+        throw error;
+
+    });
+
+    return connectionPromise;
 
 }
 
-function updateControls() {
+function prepareAI(){
 
-    $("send").hidden = busy;
+    if(!navigator.onLine){
 
-    $("stop").hidden = !busy;
-
-    $("send").disabled = busy || testing;
-
-    $("testConnection").disabled = busy || testing;
-
-    $("newChat").disabled = busy || testing;
-
-    $("apiKey").disabled = busy || testing;
-
-    $("model").disabled = busy || testing;
-
-    $("clearKey").disabled = busy || testing;
-
-}
-
-async function testConnection() {
-
-    if (busy || testing) return;
-
-    const key = getKey();
-
-    if (!key) {
-
-        diagnostic("حط مفتاح Arena الأول.", true);
-
-        $("apiKey").focus();
+        setStatus("في انتظار الإنترنت");
 
         return;
 
     }
 
-    testing = true;
+    initializeAI().catch(()=>{});
 
-    updateControls();
+}
 
-    setStatus("بختبر الاتصال...", "busy");
+/*
+تجهيز سياق مختصر للمحادثة
+بدلاً من إرسال كل الرسائل القديمة.
+*/
 
-    diagnostic("جاري طلب الموديلات المتاحة لحسابك...");
+function buildContents(currentText){
+
+    const selected = [];
+
+    let characters = 0;
+
+    const previous = history.slice(-CONFIG.historyLimit);
+
+    for(let i=previous.length-1;i>=0;i--){
+
+        const item = previous[i];
+
+        if(!item?.text) continue;
+
+        if(
+
+            characters + item.text.length >
+
+            CONFIG.historyCharacters
+
+        ){
+
+            break;
+
+        }
+
+        selected.unshift({
+
+            role:item.role,
+
+            parts:[{
+
+                text:item.text
+
+            }]
+
+        });
+
+        characters += item.text.length;
+
+    }
+
+    while(
+
+        selected.length &&
+
+        selected[0].role !== "user"
+
+    ){
+
+        selected.shift();
+
+    }
+
+    selected.push({
+
+        role:"user",
+
+        parts:[{
+
+            text:currentText
+
+        }]
+
+    });
+
+    const merged = [];
+
+    for(const item of selected){
+
+        const last = merged[merged.length-1];
+
+        if(last && last.role === item.role){
+
+            last.parts[0].text +=
+
+                "\n" + item.parts[0].text;
+
+        }else{
+
+            merged.push(item);
+
+        }
+
+    }
+
+    return merged;
+
+}
+
+function setBusy(value){
+
+    busy = value;
+
+    ui.send.hidden = value;
+
+    ui.stop.hidden = !value;
+
+    $("reset").disabled = value;
+
+    $("newChat").disabled = value;
+
+}
+
+function transientError(error){
+
+    const detail = String(
+
+        error?.code || ""
+
+    ) + " " + String(
+
+        error?.message || ""
+
+    );
+
+    return (
+
+        /503|502|504|unavailable|network-request-failed|failed to fetch/i
+
+    ).test(detail);
+
+}
+
+function delay(ms){
+
+    return new Promise(resolve=>setTimeout(resolve,ms));
+
+}
+
+function showRetry(message,originalText){
+
+    message.content.textContent =
+
+        navigator.onLine
+
+        ? "الرد موصلش كامل، نجرب تاني؟"
+
+        : "أول ما الإنترنت يرجع نكمل كلامنا ❤️";
+
+    const retry = document.createElement("button");
+
+    retry.type = "button";
+
+    retry.className = "retry";
+
+    retry.textContent = "إعادة المحاولة";
+
+    retry.addEventListener("click",()=>{
+
+        if(busy) return;
+
+        message.row.remove();
+
+        sendMessage(originalText,true);
+
+    });
+
+    message.bubble.appendChild(retry);
+
+}
+
+function resizeInput(){
+
+    ui.input.style.height = "auto";
+
+    ui.input.style.height =
+
+        Math.min(ui.input.scrollHeight,150) + "px";
+
+}
+
+async function sendMessage(customText,isRetry=false){
+
+    if(busy) return;
+
+    const text = (
+
+        typeof customText === "string"
+
+            ? customText
+
+            : ui.input.value
+
+    ).trim();
+
+    if(!text) return;
+
+    if(/sk-arena-[a-zA-Z0-9_-]+/i.test(text)){
+
+        note("بلاش تبعت مفاتيح سرية في المحادثة.");
+
+        return;
+
+    }
+
+    const id = ++requestNumber;
 
     const controller = new AbortController();
 
-    const timer = setTimeout(
-        () => controller.abort(),
-        20000
-    );
+    activeRequest = {
 
-    try {
+        id,
 
-        const response = await fetch(MODELS_URL, {
+        controller,
 
-            method: "GET",
+        manuallyStopped:false
 
-            headers: {
-                "Authorization": "Bearer " + key
-            },
+    };
 
-            signal: controller.signal,
+    const currentRequest = activeRequest;
 
-            cache: "no-store",
-
-            redirect: "error",
-
-            referrerPolicy: "no-referrer"
-
-        });
-
-        await checkResponse(response);
-
-        const data = await response.json();
-
-        if (!Array.isArray(data.data)) {
-
-            throw new Error("صيغة قائمة الموديلات غير متوقعة.");
-
-        }
-
-        const models = data.data
-            .map(item => item.id)
-            .filter(id => typeof id === "string");
-
-        const select = $("model");
-
-        const previous = select.value;
-
-        select.replaceChildren();
-
-        const available = [...new Set(models)];
-
-        if (available.includes("arena-auto")) {
-
-            available.sort((a, b) => {
-
-                if (a === "arena-auto") return -1;
-
-                if (b === "arena-auto") return 1;
-
-                return a.localeCompare(b);
-
-            });
-
-        }
-
-        if (available.length === 0) {
-
-            select.add(new Option("Arena Auto", "arena-auto"));
-
-            throw new Error(
-                "المفتاح اتقبل، لكن الحساب مرجعش موديلات متاحة."
-            );
-
-        }
-
-        for (const model of available) {
-
-            select.add(new Option(model, model));
-
-        }
-
-        if (available.includes(previous)) {
-
-            select.value = previous;
-
-        }
-
-        setStatus("المفتاح اتقبل — جرّب رسالة", "ready");
-
-        diagnostic(
-            "✅ تم الاتصال بنجاح.\n" +
-            "عدد الموديلات: " + available.length +
-            "\nلسه محتاجين نجرب إرسال رسالة للتأكد من الرصيد."
-        );
-
-    } catch (error) {
-
-        setStatus("فشل اختبار الاتصال", "error");
-
-        diagnostic(
-
-            error.name === "AbortError"
-                ? "انتهت مهلة اختبار الاتصال."
-                : explainError(error),
-
-            true
-
-        );
-
-    } finally {
-
-        clearTimeout(timer);
-
-        testing = false;
-
-        updateControls();
-
-    }
-
-}
-
-async function readStreamingResponse(response, onText) {
-
-    const type = response.headers.get("content-type") || "";
-
-    if (type.includes("application/json")) {
-
-        const result = await response.json();
-
-        if (result.error) {
-
-            throw new Error(
-                cleanError(result.error.message || "Arena API error")
-            );
-
-        }
-
-        const text = result?.choices?.[0]?.message?.content;
-
-        if (typeof text !== "string" || !text.trim()) {
-
-            throw new Error("الخدمة رجعت استجابة بدون نص.");
-
-        }
-
-        $("streamStatus").textContent = "رد كامل";
-
-        onText(text);
-
-        return;
-
-    }
-
-    if (!response.body) {
-
-        throw new Error("المتصفح لم يستقبل بيانات الرد.");
-
-    }
-
-    $("streamStatus").textContent = "Streaming";
-
-    const reader = response.body.getReader();
-
-    const decoder = new TextDecoder();
-
-    let buffer = "";
-
-    let finished = false;
-
-    function processLine(line) {
-
-        const value = line.trim();
-
-        if (!value.startsWith("data:")) return;
-
-        const payload = value.slice(5).trim();
-
-        if (!payload) return;
-
-        if (payload === "[DONE]") {
-
-            finished = true;
-
-            return;
-
-        }
-
-        let data;
-
-        try {
-
-            data = JSON.parse(payload);
-
-        } catch {
-
-            throw new Error("وصلت بيانات بث غير صالحة.");
-
-        }
-
-        if (data.error) {
-
-            throw new Error(
-                cleanError(data.error.message || "Arena API error")
-            );
-
-        }
-
-        const content = data?.choices?.[0]?.delta?.content;
-
-        if (typeof content === "string" && content.length) {
-
-            onText(content);
-
-        }
-
-        if (data?.choices?.[0]?.finish_reason) {
-
-            finished = true;
-
-        }
-
-    }
-
-    try {
-
-        while (!finished) {
-
-            const { done, value } = await reader.read();
-
-            if (done) break;
-
-            buffer += decoder.decode(value, { stream: true });
-
-            const lines = buffer.split(/\r?\n/);
-
-            buffer = lines.pop() || "";
-
-            for (const line of lines) {
-
-                processLine(line);
-
-                if (finished) break;
-
-            }
-
-        }
-
-        buffer += decoder.decode();
-
-        if (!finished && buffer.trim()) {
-
-            processLine(buffer);
-
-        }
-
-        if (!finished) {
-
-            throw new Error("الاتصال انقطع قبل اكتمال الرد.");
-
-        }
-
-    } finally {
-
-        try {
-            await reader.cancel();
-        } catch {}
-
-        reader.releaseLock();
-
-    }
-
-}
-
-async function sendMessage(customText) {
-
-    if (busy || testing) return;
-
-    const text = (
-        typeof customText === "string"
-            ? customText
-            : $("input").value
-    ).trim();
-
-    if (!text) return;
-
-    const key = getKey();
-
-    if (!key) {
-
-        diagnostic("اكتب مفتاح Arena الأول.", true);
-
-        setStatus("مفتاح API مطلوب", "error");
-
-        if (window.innerWidth <= 760) {
-
-            $("sidebar").classList.add("open");
-
-        }
-
-        $("apiKey").focus();
-
-        return;
-
-    }
-
-    if (/sk-arena-[a-zA-Z0-9_-]+/i.test(text) ||
-        text.includes(key)) {
-
-        addMessage(
-            "error-row",
-            "متبعتش مفتاح الـ API في المحادثة. حطه في خانة المفتاح بس."
-        );
-
-        return;
-
-    }
-
-    const model = $("model").value;
-
-    if (!model) {
-
-        diagnostic("اختار موديل الأول.", true);
-
-        return;
-
-    }
-
-    busy = true;
-
-    stopReason = "";
-
-    updateControls();
-
-    $("input").value = "";
-
-    $("input").style.height = "auto";
-
-    $("firstToken").textContent = "—";
-
-    $("totalTime").textContent = "0.00 s";
-
-    $("streamStatus").textContent = "في الانتظار";
-
-    addMessage("user", text);
-
-    const assistant = addMessage("assistant");
-
-    showTyping(assistant.content);
-
-    setStatus("طَلّول بيفكر...", "busy");
-
-    diagnostic("جاري إرسال الرسالة إلى " + model);
-
-    const start = performance.now();
-
-    let firstTokenTime = null;
+    const started = performance.now();
 
     let answer = "";
 
-    activeController = new AbortController();
+    let firstToken = null;
 
-    const timer = setTimeout(() => {
+    let timeoutReached = false;
 
-        stopReason = "timeout";
+    let timer;
 
-        activeController?.abort();
+    const userTime = Date.now();
 
-    }, 90000);
+    setBusy(true);
 
-    const clock = setInterval(() => {
+    note();
 
-        $("totalTime").textContent =
-            seconds(performance.now() - start);
+    setStatus("بجهز الرد...","busy");
 
-    }, 100);
+    ui.speed.hidden = true;
 
-    try {
+    if(!isRetry){
 
-        const response = await fetch(CHAT_URL, {
+        renderMessage("user",text,userTime);
 
-            method: "POST",
+    }
 
-            headers: getHeaders(key),
+    ui.input.value = "";
 
-            cache: "no-store",
+    resizeInput();
 
-            redirect: "error",
+    const reply = renderMessage("model");
 
-            referrerPolicy: "no-referrer",
+    typing(reply.content);
 
-            signal: activeController.signal,
+    const contents = buildContents(text);
 
-            body: JSON.stringify({
+    const active = ()=>{
 
-                model: model,
+        return (
 
-                messages: [
+            id === requestNumber &&
 
-                    {
-                        role: "system",
-                        content: SYSTEM_PROMPT
-                    },
+            !controller.signal.aborted
 
-                    ...history.slice(-16),
+        );
 
-                    {
-                        role: "user",
-                        content: text
-                    }
+    };
 
-                ],
+    firstResponseTimer = setTimeout(()=>{
 
-                stream: true
+        if(active() && firstToken === null){
 
-            })
+            setStatus("مستني رد Gemini...","busy");
+
+        }
+
+    },CONFIG.firstResponseTarget);
+
+    const cancelled = new Promise((_,reject)=>{
+
+        controller.signal.addEventListener("abort",()=>{
+
+            reject(new DOMException(
+
+                "Request stopped",
+
+                "AbortError"
+
+            ));
+
+        },{once:true});
+
+    });
+
+    timer = setTimeout(()=>{
+
+        timeoutReached = true;
+
+        controller.abort();
+
+    },CONFIG.requestTimeout);
+
+    async function generate(){
+
+        const aiModel = await initializeAI();
+
+        if(!active()) return;
+
+        const result = await aiModel.generateContentStream({
+
+            contents
 
         });
 
-        await checkResponse(response);
+        if(!active()) return;
 
-        await readStreamingResponse(response, chunk => {
+        for await(const chunk of result.stream){
 
-            if (firstTokenTime === null) {
+            if(!active()) return;
 
-                firstTokenTime = performance.now() - start;
+            let part = "";
 
-                $("firstToken").textContent =
-                    seconds(firstTokenTime);
+            try{
 
-                assistant.content.replaceChildren();
+                part = chunk.text();
 
-                setStatus("طَلّول بيكتب...", "busy");
+            }catch{
+
+                continue;
 
             }
 
-            answer += chunk;
+            if(!part) continue;
 
-            assistant.content.append(
-                document.createTextNode(chunk)
+            const follow = nearBottom();
+
+            if(firstToken === null){
+
+                firstToken = performance.now() - started;
+
+                clearTimeout(firstResponseTimer);
+
+                reply.content.replaceChildren();
+
+                setStatus("طَلّول بيكتب...","busy");
+
+                ui.speed.hidden = false;
+
+                ui.speed.textContent =
+
+                    "⚡ " +
+
+                    (firstToken/1000).toFixed(2) +
+
+                    "s";
+
+            }
+
+            answer += part;
+
+            reply.content.appendChild(
+
+                document.createTextNode(part)
+
             );
 
-            scrollDown();
+            if(follow){
 
-        });
+                scrollBottom();
 
-        if (!answer.trim()) {
-
-            throw new Error("الموديل لم يرجع ردًا نصيًا.");
+            }
 
         }
+
+        if(!answer.trim()){
+
+            const finalResponse = await result.response;
+
+            const finalText = finalResponse.text();
+
+            if(finalText?.trim()){
+
+                answer = finalText;
+
+                reply.content.textContent = answer;
+
+                firstToken = performance.now() - started;
+
+                ui.speed.hidden = false;
+
+                ui.speed.textContent =
+
+                    "⚡ " +
+
+                    (firstToken/1000).toFixed(2) +
+
+                    "s";
+
+            }
+
+        }
+
+        if(!answer.trim()){
+
+            throw new Error("Empty model response");
+
+        }
+
+    }
+
+    async function generateWithRetry(){
+
+        try{
+
+            await generate();
+
+        }catch(error){
+
+            if(
+
+                !active() ||
+
+                answer ||
+
+                !transientError(error)
+
+            ){
+
+                throw error;
+
+            }
+
+            await delay(650);
+
+            if(!active()) return;
+
+            await generate();
+
+        }
+
+    }
+
+    try{
+
+        await Promise.race([
+
+            generateWithRetry(),
+
+            cancelled
+
+        ]);
+
+        if(!active()) return;
+
+        const finished = performance.now();
+
+        const modelTime = Date.now();
 
         history.push(
-            { role: "user", content: text },
-            { role: "assistant", content: answer }
+
+            {
+
+                role:"user",
+
+                text,
+
+                time:userTime
+
+            },
+
+            {
+
+                role:"model",
+
+                text:answer,
+
+                time:modelTime
+
+            }
+
         );
 
-        history = history.slice(-16);
+        history = history.slice(-60);
 
-        const elapsed = performance.now() - start;
+        saveHistory();
 
-        assistant.time.textContent +=
-            " · " + seconds(elapsed);
+        hasGenerated = true;
 
-        successCount++;
+        connectionReady = true;
 
-        $("successCount").textContent = successCount;
+        reply.timestamp.textContent =
 
-        setStatus("متصل بـ Arena AI", "ready");
+            new Date(modelTime).toLocaleTimeString(
 
-        diagnostic(
-            "✅ تم استلام رد حقيقي من Arena.\n" +
-            "الموديل المطلوب: " + model +
-            "\nأول جزء: " + seconds(firstTokenTime) +
-            "\nالإجمالي: " + seconds(elapsed)
+                "ar-EG",
+
+                {
+
+                    hour:"2-digit",
+
+                    minute:"2-digit"
+
+                }
+
+            );
+
+        console.info(
+
+            "[Talloul performance]",
+
+            {
+
+                firstTokenMs:Math.round(firstToken || 0),
+
+                totalMs:Math.round(finished-started)
+
+            }
+
         );
 
-    } catch (error) {
+        setStatus("متصل","ready");
 
-        const reason = explainError(error);
+        note();
 
-        if (answer) {
+        if(nearBottom()){
 
-            assistant.time.textContent +=
-                " · الرد غير مكتمل";
-
-            addMessage("error-row", reason);
-
-        } else {
-
-            assistant.row.className = "row error-row";
-
-            assistant.content.textContent = reason;
+            scrollBottom();
 
         }
 
-        diagnostic(reason, true);
+    }catch(error){
 
-        setStatus(
+        if(id !== requestNumber) return;
 
-            stopReason === "user"
-                ? "تم إيقاف التوليد"
-                : "تعذر إكمال الرد",
+        safeLog("Generation",error);
 
-            stopReason === "user" ? "" : "error"
+        if(currentRequest.manuallyStopped){
 
-        );
+            if(!answer){
 
-        $("streamStatus").textContent = "متوقف";
+                reply.row.remove();
 
-    } finally {
+            }else{
+
+                reply.timestamp.textContent = "تم إيقاف الرد";
+
+            }
+
+            setStatus(
+
+                connectionReady
+
+                    ? "جاهز للمحادثة"
+
+                    : "في انتظار الاتصال",
+
+                connectionReady ? "ready" : ""
+
+            );
+
+        }else{
+
+            if(answer){
+
+                reply.timestamp.textContent = "الرد غير مكتمل";
+
+                const retry = document.createElement("button");
+
+                retry.className = "retry";
+
+                retry.textContent = "إعادة المحاولة";
+
+                retry.onclick = ()=>{
+
+                    if(busy) return;
+
+                    reply.row.remove();
+
+                    sendMessage(text,true);
+
+                };
+
+                reply.bubble.appendChild(retry);
+
+            }else{
+
+                showRetry(reply,text);
+
+            }
+
+            if(timeoutReached){
+
+                setStatus("الرد اتأخر شوية");
+
+            }else if(!navigator.onLine){
+
+                setStatus("في انتظار الإنترنت");
+
+            }else{
+
+                setStatus("ممكن تجرب تاني");
+
+            }
+
+            scrollBottom();
+
+        }
+
+    }finally{
 
         clearTimeout(timer);
 
-        clearInterval(clock);
+        clearTimeout(firstResponseTimer);
 
-        $("totalTime").textContent =
-            seconds(performance.now() - start);
+        if(id === requestNumber){
 
-        activeController = null;
+            activeRequest = null;
 
-        busy = false;
+            setBusy(false);
 
-        updateControls();
+            if(window.innerWidth > 800){
 
-        scrollDown();
+                ui.input.focus();
 
-        $("input").focus();
+            }
+
+        }
 
     }
 
 }
 
-$("composer").addEventListener("submit", event => {
+function resetChat(){
+
+    if(busy) return;
+
+    history = [];
+
+    try{
+
+        sessionStorage.removeItem(CONFIG.storageKey);
+
+    }catch{}
+
+    ui.content.querySelectorAll(".row").forEach(
+
+        element=>element.remove()
+
+    );
+
+    ui.welcome.hidden = false;
+
+    ui.speed.hidden = true;
+
+    ui.input.value = "";
+
+    resizeInput();
+
+    note();
+
+    setStatus(
+
+        connectionReady
+
+            ? hasGenerated
+
+                ? "متصل"
+
+                : "جاهز للمحادثة"
+
+            : "بجهز الاتصال...",
+
+        connectionReady ? "ready" : "busy"
+
+    );
+
+    ui.input.focus();
+
+    if(!connectionReady){
+
+        prepareAI();
+
+    }
+
+}
+
+$("composer").addEventListener("submit",event=>{
 
     event.preventDefault();
 
@@ -1690,13 +2247,17 @@ $("composer").addEventListener("submit", event => {
 
 });
 
-$("input").addEventListener("keydown", event => {
+ui.input.addEventListener("keydown",event=>{
 
-    if (
+    if(
+
         event.key === "Enter" &&
+
         !event.shiftKey &&
+
         !event.isComposing
-    ) {
+
+    ){
 
         event.preventDefault();
 
@@ -1706,115 +2267,104 @@ $("input").addEventListener("keydown", event => {
 
 });
 
-$("input").addEventListener("input", () => {
+ui.input.addEventListener("input",resizeInput);
 
-    const input = $("input");
+ui.stop.addEventListener("click",()=>{
 
-    input.style.height = "auto";
+    if(!activeRequest) return;
 
-    input.style.height =
-        Math.min(input.scrollHeight, 140) + "px";
+    activeRequest.manuallyStopped = true;
 
-});
-
-$("stop").addEventListener("click", () => {
-
-    stopReason = "user";
-
-    activeController?.abort();
+    activeRequest.controller.abort();
 
 });
 
-$("testConnection").addEventListener(
-    "click",
-    testConnection
-);
+$("reset").addEventListener("click",resetChat);
 
-$("newChat").addEventListener("click", () => {
+$("newChat").addEventListener("click",resetChat);
 
-    if (busy || testing) return;
+document.querySelectorAll("[data-prompt]").forEach(button=>{
 
-    history = [];
+    button.addEventListener("click",()=>{
 
-    $("messages").querySelectorAll(".row").forEach(
-        element => element.remove()
-    );
-
-    $("welcome").hidden = false;
-
-    $("firstToken").textContent = "—";
-
-    $("totalTime").textContent = "—";
-
-    $("input").value = "";
-
-    $("input").style.height = "auto";
-
-    $("input").focus();
-
-});
-
-$("clearKey").addEventListener("click", () => {
-
-    if (busy || testing) return;
-
-    $("apiKey").value = "";
-
-    $("model").replaceChildren(
-        new Option("Arena Auto", "arena-auto")
-    );
-
-    $("newChat").click();
-
-    setStatus("في انتظار المفتاح");
-
-    diagnostic("تم مسح المفتاح من الصفحة.");
-
-});
-
-$("apiKey").addEventListener("input", () => {
-
-    setStatus(
-        getKey() ? "جاهز للاختبار" : "في انتظار المفتاح"
-    );
-
-});
-
-$("mobileSettings").addEventListener("click", () => {
-
-    $("sidebar").classList.add("open");
-
-});
-
-$("closeSettings").addEventListener("click", () => {
-
-    $("sidebar").classList.remove("open");
-
-});
-
-document.querySelectorAll(".suggestion").forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        sendMessage(button.textContent.trim());
+        sendMessage(button.dataset.prompt);
 
     });
 
 });
 
-window.addEventListener("pagehide", () => {
+window.addEventListener("offline",()=>{
 
-    activeController?.abort();
-
-    $("apiKey").value = "";
+    setStatus("في انتظار الإنترنت");
 
 });
 
-if (window.innerWidth <= 760) {
+window.addEventListener("online",()=>{
 
-    $("sidebar").classList.add("open");
+    if(!busy){
+
+        if(connectionReady){
+
+            setStatus("جاهز للمحادثة","ready");
+
+        }else{
+
+            setStatus("بجهز الاتصال...","busy");
+
+            prepareAI();
+
+        }
+
+    }
+
+});
+
+document.addEventListener("visibilitychange",()=>{
+
+    if(
+
+        document.visibilityState === "visible" &&
+
+        !busy &&
+
+        !connectionReady
+
+    ){
+
+        prepareAI();
+
+    }
+
+});
+
+/*
+تشغيل الاتصال مباشرة قبل انتظار أي رسالة من العميل.
+*/
+
+prepareAI();
+
+restoreHistory();
+
+for(const item of history){
+
+    renderMessage(
+
+        item.role,
+
+        item.text,
+
+        item.time
+
+    );
 
 }
+
+if(history.length){
+
+    scrollBottom();
+
+}
+
 </script>
 
 </body>
